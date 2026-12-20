@@ -215,6 +215,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .bonus .tag{display:inline-block;background:var(--lima);color:var(--bitter);font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;margin-bottom:14px}
 .sub-bonus{margin-top:40px;color:#fff;font-size:22px}
 
+
+/* ALUNOS QUE JÁ APLICARAM (prova social) */
+.alunos{background:var(--tint);text-align:center}
+.alunos .lead{margin-inline:auto}
+.alunos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),420px));justify-content:center;gap:22px;margin-top:30px;text-align:left}
+.aluno{margin:0}
+.aluno img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 20px 44px rgba(43,15,31,.22);background:#fff}
+.alunos .btn{margin-top:30px}
+
 /* PLANOS */
 .plans{background:var(--spritz);color:#fff}
 .plans h2{color:#fff;text-shadow:0 3px 0 var(--spritz2)}
@@ -457,6 +466,19 @@ footer b{color:#fff}
       <div><h3>Bônus 3: Monte Seu Primeiro Bar</h3><p>O que comprar primeiro, de garrafas a utensílios, para montar o bar em casa.</p></div>
       <div><h3>Bônus 4: Manual de Precificação</h3><p>Quanto custa cada drink e por quanto vender em festa, evento ou bar.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="alunos band" aria-labelledby="alunos-t">
+  <div class="wrap">
+    <h2 id="alunos-t">Alunos que já aplicaram</h2>
+    <p class="lead">Quem seguiu o passo a passo já está servindo drink de bar em casa, pra família e pros amigos.</p>
+    <div class="alunos-grid">
+      <figure class="aluno">
+        <img id="prova-carlos-img" alt="Depois: drink de laranja pronto no balcão. Avaliação 5 estrelas de Carlos Almeida: O Bar em Casa me surpreendeu! Aprendi a fazer drinks incríveis, com receitas fáceis de seguir e um passo a passo impecável. Agora eu impressiono minha família e amigos em casa!" width="840" height="1049" loading="lazy" decoding="async">
+      </figure>
+    </div>
+    <a class="btn" href="#planos">Quero fazer igual<small>acesso na hora · garantia de 7 dias</small></a>
   </div>
 </section>
 
@@ -723,5 +745,6 @@ footer b{color:#fff}
 }
 </script>
 <script src="img/biografia-vinicius.js" defer></script>
+<script src="img/prova-carlos-almeida.js" defer></script>
 </body>
 </html>
