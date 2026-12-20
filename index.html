@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar em Casa · 152 drinks com foto e passo a passo</title>
+<meta name="description" content="152 receitas de drinks com foto, dose em ml e passo a passo: caipirinhas, clássicos de bar, spritz, batidas, shots e drinks sem álcool. PDF para abrir no celular ou imprimir. Acesso imediato.">
+<meta property="og:title" content="Bar em Casa · 152 drinks com foto e passo a passo">
+<meta property="og:description" content="Da caipirinha ao Negroni: cada receita com foto, dose em ml e o passo a passo. Acesso imediato.">
+<meta name="theme-color" content="#ff6b35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6b35'/%3E%3Cpath d='M16 18h32L32 38z' fill='%23fff7f0'/%3E%3Cpath d='M32 38v12M24 50h16' stroke='%23fff7f0' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='18' r='6' fill='%23d4ec4f'/%3E%3C/svg%3E">
+<!-- Meta Pixel: coloque o ID do pixel em PIXEL_ID. Vazio = pixel desligado. -->
+<script>
+var PIXEL_ID='';
+if(PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',PIXEL_ID);fbq('track','PageView');}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* IDEIA  a página é a bancada do bar: cada receita mostra a dose de cada ingrediente, o copo e os passos na ordem
+          que é exatamente como cada receita do PDF é desenhada
+   COR    laranja do spritz (campo), bitter escuro (tinta e faixas), lima (botão), gelo (papel), hortelã (confirmação)
+   TIPO   Shrikhand (letreiro de bar, só nos títulos) + Figtree (texto) + IBM Plex Mono (doses em ml)
+   LAYOUT laptop: texto à esquerda e bancada interativa à direita na faixa laranja; celular: título, bancada, botão */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf5,#1a0d14);--ink:light-dark(#2b0f1f,#fbefe6);--soft:light-dark(#6a4f5b,#c7b2ba);
+--spritz:light-dark(#ff6b35,#b8431b);--spritz2:light-dark(#e2531f,#8e3112);--bitter:#2b0f1f;--bitter2:#1d0914;
+--lima:#d4ec4f;--lima2:#a3bd22;--gelo:light-dark(#ffffff,#26141d);--menta:light-dark(#1f7a5a,#5fd1a4);
+--line:light-dark(#f0dfd3,#3a2430);--tint:light-dark(#fff1e7,#221119)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:.005em}
+h2{font-size:clamp(30px,4.6vw,48px);margin-bottom:14px}
+h3{font-weight:800;font-size:20px;line-height:1.2;margin-bottom:6px}
+p{margin:0 0 12px}
+ul,ol{margin:0;padding:0;list-style:none}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:clamp(17px,1.8vw,19px);color:var(--soft);max-width:660px}
+.top{background:var(--bitter);color:#fbefe6;text-align:center;font-weight:700;font-size:14.5px;padding:9px 16px}
+
+.btn{display:inline-block;background:var(--lima);color:var(--bitter);font-weight:800;font-size:19px;text-decoration:none;padding:16px 30px;border-radius:14px;box-shadow:0 5px 0 var(--lima2);transition:transform .12s,box-shadow .12s;text-align:center;min-height:44px;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--lima2)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--lima2)}
+.btn small{display:block;font-weight:600;font-size:14px;opacity:.8}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero a:focus-visible,.hero button:focus-visible{outline-color:#fff}
+
+/* HERO */
+.hero{background:var(--spritz);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,66px);margin-bottom:18px;color:#fff;text-shadow:0 3px 0 var(--spritz2)}
+.hero h1 em{font-style:normal;color:var(--lima);text-shadow:0 3px 0 var(--bitter)}
+.hero .sub{font-size:clamp(17px,1.9vw,20px);max-width:520px;margin-bottom:24px;color:#fff3ea}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 0;font-size:15px;font-weight:700}
+.facts li{display:flex;align-items:center;gap:7px}
+.facts li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 2px var(--bitter)}
+
+.bancada{background:var(--gelo);color:var(--ink);border-radius:24px;padding:18px;box-shadow:0 24px 50px rgba(80,20,0,.3)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tabs button{font:700 15px Figtree,sans-serif;background:var(--tint);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bitter);color:#fff}
+:root .tabs button[aria-selected=true]{background:light-dark(#2b0f1f,#fbefe6);color:light-dark(#fff,#2b0f1f)}
+.bench{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"copo tit" "copo doses" "passos passos";gap:0 18px;align-items:end}
+.bench .copo{grid-area:copo;align-self:center;width:100%;max-width:260px;height:auto;aspect-ratio:1;object-fit:cover;margin:0 auto 4px;display:block;border-radius:18px;box-shadow:0 10px 24px rgba(43,15,31,.18);animation:pop .4s ease both}
+.bench .tit{grid-area:tit}.bench .doses{grid-area:doses;align-self:start}.bench .passos{grid-area:passos}
+.doses li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.doses i{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(43,15,31,.25)}
+.doses .mono{font-size:14px;color:var(--soft);white-space:nowrap}
+.meta{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--soft);margin:2px 0 6px}
+.bench h3{font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:28px;margin:0}
+.passos{counter-reset:p;margin-top:14px;border-top:2px solid var(--ink);padding-top:12px;display:grid;gap:6px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;font-size:15.5px;line-height:1.45}
+.passos li::before{content:counter(p);font:600 13px "IBM Plex Mono",monospace;background:var(--spritz);color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+
+
+
+/* POR QUE */
+.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.why .big{font-family:Shrikhand,Georgia,serif;font-size:clamp(26px,3.2vw,36px);line-height:1.2;margin:0;color:var(--ink)}
+.why .big em{font-style:normal;color:var(--spritz)}
+.conta{margin-top:22px;background:var(--tint);border-radius:18px;padding:18px 20px}
+.conta li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.conta li:last-child{border:0;font-weight:800}
+.conta .mono{white-space:nowrap}
+
+/* ESTEIRA INFINITA DE RECEITAS (igual ao Kit Natal e aos pássaros) */
+.rec-sec{background:var(--bitter);color:#fbefe6;padding-left:0;padding-right:0;overflow:hidden}
+.rec-sec .wrap{padding-inline:max(5vw,16px)}
+.rec-sec h2{color:#fff}
+.rec-sec .lead{color:#d9c2cb}
+.esteiras{display:grid;gap:18px;margin-top:28px}
+.esteira{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.trilho{display:flex;width:max-content;animation:corre 70s linear infinite}
+.volta .trilho{animation-direction:reverse;animation-duration:80s}
+.esteira.pausa .trilho{animation-play-state:paused}
+@media(hover:hover){.esteira:hover .trilho{animation-play-state:paused}}
+@keyframes corre{to{transform:translateX(-50%)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.arte{flex:none;width:250px;margin-right:16px;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.arte img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#fbf3e6}
+.arte:focus-visible{outline:3px solid var(--lima);outline-offset:3px}
+@media(max-width:640px){.arte{width:190px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){.esteira{overflow-x:auto}}
+.rec-nota{text-align:center;font-size:14.5px;color:#cdb4be;margin:22px max(5vw,16px) 0}
+.zoom{border:0;padding:0;background:none;max-width:min(92vw,560px);width:100%}
+.zoom::backdrop{background:rgba(29,9,20,.85)}
+.zoom img{display:block;width:100%;height:auto;border-radius:14px}
+.zoom button{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fffaf5;color:#2b0f1f;font-size:22px;cursor:pointer}
+
+/* BANCADA (experimente uma receita) */
+.prova{background:var(--spritz);color:#fff}
+.prova h2{color:#fff;text-shadow:0 3px 0 var(--spritz2)}
+.prova .lead{color:#fff3ea}
+.prova .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+.mockup{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;border-radius:20px;box-shadow:0 24px 50px rgba(80,20,0,.35);transform:rotate(1.5deg)}
+.vitrine{margin:0;max-width:480px;justify-self:center;width:100%}
+.fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:-34px;padding:0 6px;position:relative}
+.foto{padding:5px;border:0;background:#fffaf5;border-radius:10px;box-shadow:0 12px 24px rgba(80,20,0,.35);cursor:zoom-in;transition:transform .2s}
+.foto:nth-child(1){transform:rotate(-4deg)}.foto:nth-child(2){transform:rotate(2deg) translateY(6px)}.foto:nth-child(3){transform:rotate(-1.5deg)}
+.foto:hover{transform:rotate(0) translateY(-4px)}
+.foto img{display:block;width:100%;height:auto;aspect-ratio:928/1152;object-fit:cover;border-radius:6px}
+.vitrine figcaption{margin-top:14px;text-align:center;font-size:15px;font-weight:600;color:#fff3ea}
+@media (prefers-reduced-motion:reduce){.foto{transition:none}}
+
+/* CAPÍTULOS */
+.caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.cap{background:var(--gelo);border:2px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:4px}
+.cap .n{font:600 34px/1 "IBM Plex Mono",monospace;color:var(--spritz)}
+.cap p{color:var(--soft);font-size:15.5px;margin:0}
+.total{margin-top:18px;font-weight:800;font-size:18px}
+.total .mono{color:var(--spritz)}
+
+/* BAR DE CASA */
+.casa{background:var(--tint)}
+.troca{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.troca div{background:var(--gelo);border-radius:16px;padding:16px 18px}
+.troca s{color:var(--soft);font-size:15px;display:block}
+.troca b{display:block;font-size:18px;margin:2px 0}
+.troca span{color:var(--soft);font-size:15px}
+
+/* PARA QUEM */
+.who .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.uses li{padding:14px 0;border-bottom:1px solid var(--line)}
+.uses li:first-child{border-top:1px solid var(--line)}
+.uses b{display:block;font-size:18px}
+.uses span{color:var(--soft);font-size:16px}
+
+/* BÔNUS */
+.bonus{background:var(--bitter);color:#fbefe6}
+.bonus h2{color:#fff}
+.bonus .lead{color:#d9c2cb}
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.bgrid div{border-top:4px solid var(--lima);padding-top:14px}
+.bgrid p{color:#d9c2cb;font-size:15.5px;margin:0}
+
+/* PLANOS */
+.plans{background:var(--spritz);color:#fff}
+.plans h2{color:#fff;text-shadow:0 3px 0 var(--spritz2)}
+.plans .lead{color:#fff3ea}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px;max-width:900px}
+.plan{background:var(--gelo);color:var(--ink);border-radius:22px;padding:28px 26px;display:flex;flex-direction:column;position:relative}
+.plan.rec{box-shadow:0 0 0 4px var(--bitter),0 20px 40px rgba(80,20,0,.3)}
+.badge{position:absolute;top:-14px;left:24px;background:var(--bitter);color:#fff;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px}
+.plan .what{color:var(--soft);margin-bottom:14px}
+.plan ul{display:grid;gap:9px;margin-bottom:22px}
+.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;font-size:16px}
+.plan li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--menta);margin-top:6px}
+.plan li.extra::before{background:var(--spritz)}
+.price{font:600 50px/1 "IBM Plex Mono",monospace;margin-top:auto;letter-spacing:-.02em}
+.price small{font-size:20px}
+.once{color:var(--soft);font-size:15px;margin:6px 0 18px}
+.plan .btn{display:block;width:100%}
+
+/* GARANTIA + FAQ */
+.guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;max-width:860px}
+.seal{width:120px;height:120px}
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;font-size:18px;padding:18px 36px 18px 0;list-style:none;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:28px;font-weight:400;color:var(--spritz)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);padding-bottom:16px;margin:0}
+
+.end{text-align:center}
+.end h2{max-width:780px;margin:0 auto 22px}
+footer{background:var(--bitter2);color:#cdb4be;padding:28px max(5vw,16px) 100px;text-align:center;font-size:14px}
+footer p{max-width:720px;margin:0 auto 8px}
+footer b{color:#fff}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--bitter);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom,0px));transform:translateY(110%);transition:transform .25s;z-index:5}
+.sticky.on{transform:none}
+.sticky span{font-weight:700;font-size:15px}
+.sticky .btn{font-size:16px;padding:11px 20px;box-shadow:none}
+
+@media(max-width:980px){.caps,.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.troca{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  .hero .wrap,.why .wrap,.who .wrap,.prova .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .copy{display:contents}.hero h1{order:1}.hero .sub{order:2}.hero .vitrine{order:3;max-width:420px;margin:4px auto 8px}.hero .cta{order:4}
+}
+@media(max-width:600px){
+  .pgrid,.troca{grid-template-columns:minmax(0,1fr)}
+  .bench{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);grid-template-areas:"copo tit" "doses doses" "passos passos";gap:0 12px;align-items:center}
+  .bench .copo{max-width:140px;border-radius:14px}
+  .bench h3{font-size:24px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding-inline:4px}
+  .tabs button{flex:none;font-size:14px;padding:7px 12px}
+  .guar{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .hero .btn{width:100%}
+  .sticky span{display:none}.sticky .btn{width:100%}
+}
+@media(max-width:400px){.caps,.bgrid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="top">PDF com foto e passo a passo · abre no celular · acesso imediato no seu e-mail</div>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Aprenda a fazer <em>152 drinks</em> de bar na sua casa</h1>
+      <p class="sub">Cada receita vem com foto, a dose de cada ingrediente em ml e o passo a passo. Da caipirinha ao Negroni, com spritz, batidas, shots e drinks sem álcool.</p>
+      <div class="cta">
+        <a class="btn" href="#planos">Quero as 152 receitas<small>pagamento único · acesso na hora</small></a>
+        <ul class="facts">
+          <li>Não precisa de coqueteleira</li>
+          <li>Ingredientes de supermercado</li>
+          <li>Versões sem álcool</li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="vitrine">
+      <img class="mockup" src="img/mockup.webp" alt="Receitas do Bar em Casa no papel, no tablet e no celular: caipirinha, Aperol Spritz, mojito e Negroni com foto e passo a passo" width="895" height="1120" fetchpriority="high">
+      <div class="fotos">
+        <button type="button" class="foto" data-src="img/impressos/livro.webp"><img src="img/impressos/livro.webp" alt="O guia impresso como livro, em pé e aberto nas receitas de caipirinha e Aperol Spritz" width="928" height="1152" loading="lazy"></button>
+        <button type="button" class="foto" data-src="img/impressos/cards.webp"><img src="img/impressos/cards.webp" alt="Receitas impressas em folhas avulsas no balcão, ao lado da coqueteleira e de uma caipirinha" width="928" height="1152" loading="lazy"></button>
+        <button type="button" class="foto" data-src="img/impressos/livro-em-uso.webp"><img src="img/impressos/livro-em-uso.webp" alt="Livro aberto na receita do Negroni enquanto o drink é servido com o dosador" width="928" height="1152" loading="lazy"></button>
+      </div>
+      <figcaption>Imprima em casa: em folhas avulsas ou encadernado como livro.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="why band">
+  <div class="wrap">
+    <p class="big">Drink bom não depende de bar caro. Depende de <em>dose certa</em>, gelo de sobra e a ordem dos passos.</p>
+    <div>
+      <p class="lead">É por isso que a caipirinha de casa às vezes fica doce demais e a do bar não. O guia tira o "mais ou menos" da receita: você mede, segue os passos e o copo sai igual toda vez.</p>
+      <p class="lead">Cada página foi feita para usar com o celular apoiado na bancada: foto grande para você saber onde quer chegar, lista curta de ingredientes e passos que cabem numa olhada.</p>
+      <ul class="conta" aria-label="Exemplo de custo">
+        <li><span>Uma caipirinha no bar</span><span class="mono">R$ 25 a 40</span></li>
+        <li><span>Uma garrafa de cachaça de 1 litro</span><span class="mono">dá 20 doses</span></li>
+        <li><span>A mesma caipirinha em casa</span><span class="mono">menos de R$ 5</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="rec-sec band" aria-labelledby="rec-t">
+  <div class="wrap">
+    <h2 id="rec-t">Veja por dentro do guia</h2>
+    <p class="lead">Cada drink numa página: o que você vai precisar, a dose em ml e o passo a passo desenhado. Toque numa receita para ampliar.</p>
+  </div>
+  <div class="esteiras">
+    <div class="esteira" aria-label="Receitas do guia, primeira fileira"><div class="trilho" id="fila1"></div></div>
+    <div class="esteira volta" aria-label="Receitas do guia, segunda fileira"><div class="trilho" id="fila2"></div></div>
+  </div>
+  <p class="rec-nota">Estas são 16 das 152 receitas. O guia completo traz todas no mesmo formato.</p>
+  <dialog class="zoom" id="zoom" aria-label="Receita ampliada"><img id="zoom-img" alt=""><button type="button" id="zoom-fechar" aria-label="Fechar">&#10005;</button></dialog>
+</section>
+
+<section class="prova band" aria-labelledby="prova-t">
+  <div class="wrap">
+    <div>
+      <h2 id="prova-t">Escolha um drink e veja a receita</h2>
+      <p class="lead">É assim que o guia ensina: a dose de cada ingrediente, o copo certo e os passos na ordem.</p>
+    </div>
+    <div class="bancada" aria-labelledby="b-nome">
+      <div class="tabs" role="tablist" aria-label="Escolha um drink" id="tabs"></div>
+      <div class="bench" id="bench" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>O que tem dentro</h2>
+    <p class="lead">Oito capítulos, organizados pelo jeito que você vai procurar: pelo tipo de drink ou pela ocasião.</p>
+    <div class="caps">
+      <div class="cap"><span class="n">30</span><h3>Clássicos de bar</h3><p>Negroni, Margarita, Old Fashioned, Cosmopolitan, Dry Martini.</p></div>
+      <div class="cap"><span class="n">25</span><h3>Caipirinhas e brasileiros</h3><p>Caipirinha, caipiroska, caipisaquê, rabo de galo e as versões com fruta.</p></div>
+      <div class="cap"><span class="n">20</span><h3>Tropicais</h3><p>Piña Colada, Mojito, Mai Tai, Sex on the Beach, Blue Lagoon.</p></div>
+      <div class="cap"><span class="n">15</span><h3>Spritz e frisantes</h3><p>Aperol Spritz, Hugo, Mimosa, Bellini, clericot.</p></div>
+      <div class="cap"><span class="n">15</span><h3>Batidas e cremosos</h3><p>Batida de coco, de maracujá, de amendoim e drinks com sorvete.</p></div>
+      <div class="cap"><span class="n">15</span><h3>Shots</h3><p>Para a hora da festa: B-52, kamikaze, lemon drop e shots em camadas.</p></div>
+      <div class="cap"><span class="n">20</span><h3>Sem álcool</h3><p>Mocktails de verdade para quem dirige, grávidas e crianças.</p></div>
+      <div class="cap"><span class="n">12</span><h3>Jarras para festa</h3><p>Receitas para 10 pessoas: sangria, ponche, gin de jarra.</p></div>
+    </div>
+    <p class="total">Total: <span class="mono">152</span> receitas, todas com foto e passo a passo.</p>
+  </div>
+</section>
+
+<section class="casa band">
+  <div class="wrap">
+    <h2>Você não precisa montar um bar</h2>
+    <p class="lead">O guia começa com o que dá para usar no lugar de cada utensílio de bartender. A maioria já está na sua cozinha.</p>
+    <div class="troca">
+      <div><s>Coqueteleira</s><b>Pote de vidro com tampa</b><span>Bate do mesmo jeito. Segure a tampa com um pano.</span></div>
+      <div><s>Dosador (jigger)</s><b>Colher de sopa</b><span>Uma colher de sopa tem 15 ml. O guia traz a conversão.</span></div>
+      <div><s>Socador</s><b>Cabo de colher de pau</b><span>Para macerar o limão e a hortelã no copo.</span></div>
+      <div><s>Coador de bar</s><b>Peneira de chá</b><span>Segura o gelo picado e os pedaços de fruta.</span></div>
+      <div><s>Bailarina</s><b>Colher de cabo longo</b><span>Para mexer os drinks que não vão na coqueteleira.</span></div>
+      <div><s>Xarope comprado</s><b>Açúcar e água</b><span>Xarope simples em 2 minutos, e mais 8 caseiros no bônus.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="who band">
+  <div class="wrap">
+    <div>
+      <h2>Para quem quer servir drink bom</h2>
+      <p class="lead">Não é curso de bartender profissional. É o guia que você abre na hora de fazer o drink.</p>
+    </div>
+    <ul class="uses">
+      <li><b>Quem recebe gente em casa</b><span>Aniversário, churrasco, jantar de casal: um cardápio de drinks que impressiona sem você passar a noite na cozinha.</span></li>
+      <li><b>Quem está começando do zero</b><span>Começa pelos drinks de 3 ingredientes e vai subindo. Cada receita marca se é fácil, média ou caprichada.</span></li>
+      <li><b>Quem quer vender drinks</b><span>Para festa, evento e barraquinha: receitas que repetem o mesmo sabor em todo copo, e a ficha de custo no bônus.</span></li>
+      <li><b>Quem não bebe álcool</b><span>Vinte receitas sem álcool que não são suco com gelo.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bonus band">
+  <div class="wrap">
+    <h2>Bônus do Bar em Casa Completo</h2>
+    <p class="lead">Para quem vai fazer festa ou ganhar dinheiro com drinks.</p>
+    <div class="bgrid">
+      <div><h3>8 xaropes caseiros</h3><p>Simples, de gengibre, de canela, de maracujá, groselha e mais, com quanto tempo duram na geladeira.</p></div>
+      <div><h3>Ficha de custo por copo</h3><p>Planilha para imprimir: quanto custa cada drink e por quanto vender em festa ou evento.</p></div>
+      <div><h3>Cardápio para editar</h3><p>Modelos de cardápio de drinks para a festa, para imprimir ou mandar no WhatsApp.</p></div>
+      <div><h3>Lista de compras por festa</h3><p>Quanto comprar de gelo, bebida e fruta para 10, 30 ou 50 convidados.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="plans band" id="planos">
+  <div class="wrap">
+    <h2>Escolha o seu guia</h2>
+    <p class="lead">Pagamento único. Você recebe o acesso no e-mail logo depois da compra.</p>
+    <div class="pgrid">
+      <div class="plan">
+        <h3>Bar em Casa</h3>
+        <p class="what">As 152 receitas com foto e passo a passo</p>
+        <ul>
+          <li>152 drinks em 8 capítulos</li>
+          <li>Foto, copo, tempo e dose em ml de cada um</li>
+          <li>20 receitas sem álcool</li>
+          <li>Guia de utensílios e substitutos</li>
+          <li>PDF para celular e para imprimir</li>
+        </ul>
+        <div class="price"><small>R$</small> 17,90</div>
+        <p class="once">pagamento único</p>
+        <a class="btn" data-checkout="basico" href="#planos">Quero o Bar em Casa</a>
+      </div>
+      <div class="plan rec">
+        <span class="badge">Mais escolhido</span>
+        <h3>Bar em Casa Completo</h3>
+        <p class="what">As receitas e tudo para festa e evento</p>
+        <ul>
+          <li>Tudo do Bar em Casa</li>
+          <li class="extra">8 xaropes caseiros</li>
+          <li class="extra">Ficha de custo por copo para vender</li>
+          <li class="extra">Cardápios de drinks para editar</li>
+          <li class="extra">Lista de compras para 10, 30 e 50 convidados</li>
+        </ul>
+        <div class="price"><small>R$</small> 27,90</div>
+        <p class="once">pagamento único</p>
+        <a class="btn" data-checkout="completo" href="#planos">Quero o Completo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap guar">
+    <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#ff6b35"/><circle cx="60" cy="60" r="46" fill="none" stroke="#2b0f1f" stroke-width="2.5" stroke-dasharray="4 5"/><text x="60" y="64" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="40" font-weight="600" fill="#fff">7</text><text x="60" y="86" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" font-weight="800" fill="#2b0f1f">DIAS</text></svg>
+    <div>
+      <h2>Garantia de 7 dias</h2>
+      <p class="lead">Se o guia não servir para você, peça o reembolso em até 7 dias depois da compra e receba o valor de volta, sem perguntas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap faq">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Como eu recebo?</summary><p>Logo depois da confirmação do pagamento chega um e-mail com o link de acesso. Pelo Pix a liberação costuma ser em poucos minutos.</p></details>
+    <details><summary>É um curso em vídeo?</summary><p>Não. É um guia em PDF com foto e passo a passo de cada drink, feito para consultar na hora de preparar.</p></details>
+    <details><summary>Preciso comprar equipamento de bar?</summary><p>Não. O guia mostra o que usar no lugar de cada utensílio, como pote com tampa no lugar da coqueteleira e colher de sopa no lugar do dosador.</p></details>
+    <details><summary>Os ingredientes são difíceis de achar?</summary><p>A maior parte está em qualquer supermercado. Quando uma receita pede um licor menos comum, o guia indica uma troca.</p></details>
+    <details><summary>Abre no celular?</summary><p>Sim. O PDF abre em qualquer celular, tablet ou computador, e você também pode imprimir as receitas que mais usa.</p></details>
+    <details><summary>O pagamento é mensal?</summary><p>Não. Você paga uma vez e o guia é seu.</p></details>
+  </div>
+</section>
+
+<section class="band end" style="padding-top:0">
+  <h2>No próximo encontro em casa, os drinks são por sua conta.</h2>
+  <a class="btn" href="#planos">Quero as 152 receitas<small>a partir de R$ 17,90 · acesso na hora</small></a>
+</section>
+
+<footer>
+  <p><b>Venda e consumo de bebidas alcoólicas proibidos para menores de 18 anos. Beba com moderação. Se beber, não dirija.</b></p>
+  <p>Produto digital. Nenhum item físico é enviado.</p>
+  <p>Este site não é afiliado ao Facebook nem à Meta. Facebook é marca registrada da Meta Platforms, Inc.</p>
+  <p>Bar em Casa · Atendimento pelo e-mail informado na compra</p>
+</footer>
+
+<div class="sticky" id="sticky"><span>152 drinks a partir de R$ 17,90</span><a class="btn" href="#planos">Ver os planos</a></div>
+
+<script>
+{
+  // Links de checkout: troque pelos links dos seus produtos (PerfectPay, Cakto, Kiwify...)
+  const CHECKOUT = {
+    basico:   'SEU-CHECKOUT-BASICO',
+    completo: 'SEU-CHECKOUT-COMPLETO'
+  };
+  const PLANOS = {
+    basico:   { content_name: 'Bar em Casa - 152 drinks', value: 17.90 },
+    completo: { content_name: 'Bar em Casa - Completo',   value: 27.90 }
+  };
+
+  // ---------- Nomes dos copos ----------
+  const COPOS = { baixo: { nome: 'Copo baixo' }, alto: { nome: 'Copo alto' }, taca: { nome: 'Taça de vinho' }, coupe: { nome: 'Taça coupe' }, martini: { nome: 'Taça martini' }, caneca: { nome: 'Caneca' }, tulipa: { nome: 'Copo tulipa' }, shot: { nome: 'Copo de shot' } };
+
+  // ---------- Receitas (as 4 primeiras aparecem em "Escolha um drink"; todas têm card e foto) ----------
+  // ml e cor: quadradinho da lista; qtd: texto mostrado; foto em img/drinks/<id>.webp e card em img/cards/<id>.webp
+  const R = [
+    { id: 'caipirinha', nome: 'Caipirinha', cat: 'Brasileiros', copo: 'baixo', tempo: '3 min', nivel: 'Fácil', gelo: true, guarni: 'limao', fundo: '#9bc53d', pg: 41,
+      ing: [{ n: 'Limão taiti', qtd: '1 inteiro', ml: 30, cor: '#cfe57a' }, { n: 'Açúcar', qtd: '2 colheres (chá)', ml: 10, cor: '#f7f3e3' }, { n: 'Cachaça', qtd: '50 ml', ml: 50, cor: '#f2e9c9' }, { n: 'Gelo', qtd: 'até a boca' }],
+      passos: ['Corte o limão em 8 pedaços e tire o miolo branco, que amarga.', 'Macere o limão com o açúcar no copo até soltar todo o suco.', 'Encha o copo de gelo, coloque a cachaça e mexa de baixo para cima.'] },
+    { id: 'aperol', nome: 'Aperol Spritz', cat: 'Spritz', copo: 'taca', tempo: '2 min', nivel: 'Fácil', gelo: true, guarni: 'laranja', fundo: '#ff8a3d', pg: 88,
+      ing: [{ n: 'Água com gás', qtd: '30 ml', ml: 30, cor: '#ffd9b8' }, { n: 'Aperol', qtd: '60 ml', ml: 60, cor: '#ff6a13' }, { n: 'Prosecco', qtd: '90 ml', ml: 90, cor: '#ffa04d' }, { n: 'Laranja', qtd: '1 rodela' }],
+      passos: ['Encha a taça de gelo até a borda.', 'Coloque o prosecco primeiro e depois o Aperol, para não perder o gás.', 'Complete com a água com gás e decore com a rodela de laranja.'] },
+    { id: 'negroni', nome: 'Negroni', cat: 'Clássicos', copo: 'baixo', tempo: '2 min', nivel: 'Fácil', gelo: true, guarni: 'laranja', fundo: '#c8102e', pg: 12,
+      ing: [{ n: 'Gin', qtd: '30 ml', ml: 30, cor: '#eef3f2' }, { n: 'Vermute rosso', qtd: '30 ml', ml: 30, cor: '#a3122a' }, { n: 'Campari', qtd: '30 ml', ml: 30, cor: '#c8102e' }, { n: 'Casca de laranja', qtd: '1 tira' }],
+      passos: ['Coloque o gin, o vermute e o Campari no copo com gelo.', 'Mexa por 20 segundos com uma colher de cabo longo.', 'Torça a casca de laranja sobre o copo e deixe dentro.'] },
+    { id: 'mojito', nome: 'Mojito', cat: 'Tropicais', copo: 'alto', tempo: '4 min', nivel: 'Fácil', gelo: true, guarni: 'hortela', fundo: '#3fa34d', pg: 66,
+      ing: [{ n: 'Hortelã', qtd: '8 folhas', ml: 6, cor: '#3fa34d' }, { n: 'Suco de limão', qtd: '25 ml', ml: 25, cor: '#d9ec7a' }, { n: 'Xarope simples', qtd: '20 ml', ml: 20, cor: '#f3f0d8' }, { n: 'Rum branco', qtd: '50 ml', ml: 50, cor: '#eef3dc' }, { n: 'Água com gás', qtd: '60 ml', ml: 60, cor: '#e4f3ec' }],
+      passos: ['Bata de leve as folhas de hortelã com o limão e o xarope, sem rasgar.', 'Encha o copo de gelo e coloque o rum.', 'Complete com água com gás e mexa uma vez de baixo para cima.'] },
+    { id: 'margarita', nome: 'Margarita', cat: 'Clássicos', copo: 'coupe', tempo: '3 min', nivel: 'Média', gelo: false, guarni: 'limao', borda: true, fundo: '#c9d96b', pg: 18,
+      ing: [{ n: 'Suco de limão', qtd: '25 ml', ml: 25, cor: '#d9ec7a' }, { n: 'Licor de laranja', qtd: '25 ml', ml: 25, cor: '#f3e7b0' }, { n: 'Tequila prata', qtd: '50 ml', ml: 50, cor: '#eef0c2' }, { n: 'Sal', qtd: 'na borda' }],
+      passos: ['Passe limão na borda da taça e encoste no sal.', 'Bata tequila, licor e limão com bastante gelo por 10 segundos.', 'Coe para a taça gelada, sem o gelo.'] },
+    { id: 'mule', nome: 'Moscow Mule', cat: 'Clássicos', copo: 'caneca', tempo: '2 min', nivel: 'Fácil', gelo: true, guarni: 'limao', fundo: '#c46a2b', pg: 24,
+      ing: [{ n: 'Suco de limão', qtd: '15 ml', ml: 15, cor: '#d9ec7a' }, { n: 'Vodka', qtd: '50 ml', ml: 50, cor: '#eef2f2' }, { n: 'Ginger beer', qtd: '120 ml', ml: 120, cor: '#ead293' }, { n: 'Limão', qtd: '1 rodela' }],
+      passos: ['Encha a caneca de gelo.', 'Coloque a vodka e o suco de limão.', 'Complete com ginger beer gelada e mexa uma vez.'] },
+    { id: 'gintonica', nome: 'Gin tônica', cat: 'Clássicos', copo: 'taca', tempo: '2 min', nivel: 'Fácil', gelo: true, guarni: 'limao', fundo: '#4aa8c4', pg: 30,
+      ing: [{ n: 'Gin', qtd: '50 ml', ml: 50, cor: '#e6f3f6' }, { n: 'Água tônica', qtd: '150 ml', ml: 150, cor: '#d4ecf2' }, { n: 'Limão', qtd: '1 rodela' }],
+      passos: ['Encha a taça de gelo e gire para gelar o vidro.', 'Coloque o gin.', 'Despeje a tônica escorrendo pela colher, para manter o gás.'] },
+    { id: 'cosmo', nome: 'Cosmopolitan', cat: 'Clássicos', copo: 'martini', tempo: '3 min', nivel: 'Média', gelo: false, guarni: 'laranja', fundo: '#e0567a', pg: 21,
+      ing: [{ n: 'Suco de limão', qtd: '15 ml', ml: 15, cor: '#f2a8b9' }, { n: 'Licor de laranja', qtd: '15 ml', ml: 15, cor: '#ec8aa2' }, { n: 'Suco de cranberry', qtd: '30 ml', ml: 30, cor: '#d63a64' }, { n: 'Vodka', qtd: '40 ml', ml: 40, cor: '#e2577b' }],
+      passos: ['Coloque tudo na coqueteleira, ou num pote com tampa, com gelo.', 'Bata com força por 10 segundos.', 'Coe para a taça gelada e finalize com casca de laranja.'] },
+    { id: 'pinacolada', nome: 'Piña Colada', cat: 'Tropicais', copo: 'tulipa', tempo: '4 min', nivel: 'Fácil', gelo: false, guarni: 'abacaxi', fundo: '#f2b632', pg: 70,
+      ing: [{ n: 'Leite de coco', qtd: '40 ml', ml: 40, cor: '#fbf6e6' }, { n: 'Rum branco', qtd: '50 ml', ml: 50, cor: '#fbf0cf' }, { n: 'Suco de abacaxi', qtd: '90 ml', ml: 90, cor: '#f9e08a' }, { n: 'Gelo', qtd: '1 xícara' }],
+      passos: ['Coloque tudo no liquidificador com uma xícara de gelo.', 'Bata até ficar cremoso, uns 20 segundos.', 'Sirva no copo e decore com um pedaço de abacaxi.'] },
+    { id: 'batida', nome: 'Batida de coco', cat: 'Batidas', copo: 'baixo', tempo: '3 min', nivel: 'Fácil', gelo: false, guarni: 'cereja', fundo: '#b99b7a', pg: 104,
+      ing: [{ n: 'Leite condensado', qtd: '50 ml', ml: 50, cor: '#f4e8c8' }, { n: 'Leite de coco', qtd: '50 ml', ml: 50, cor: '#fbf7ec' }, { n: 'Cachaça', qtd: '50 ml', ml: 50, cor: '#f6efdc' }, { n: 'Gelo', qtd: '4 pedras' }],
+      passos: ['Coloque tudo no liquidificador com o gelo.', 'Bata por 15 segundos, até espumar.', 'Sirva bem gelada no copo baixo.'] },
+    { id: 'caipiroska', nome: 'Caipiroska de morango', cat: 'Brasileiros', copo: 'baixo', tempo: '3 min', nivel: 'Fácil', gelo: true, guarni: 'morango', fundo: '#e0334b', pg: 47,
+      ing: [{ n: 'Morango', qtd: '5 unidades', ml: 35, cor: '#e0334b' }, { n: 'Açúcar', qtd: '2 colheres (chá)', ml: 10, cor: '#f6c2c8' }, { n: 'Vodka', qtd: '50 ml', ml: 50, cor: '#f3a1ad' }, { n: 'Gelo', qtd: 'até a boca' }],
+      passos: ['Corte os morangos em quatro e coloque no copo com o açúcar.', 'Macere até virar um purê com pedaços.', 'Complete com gelo, coloque a vodka e mexa.'] },
+    { id: 'oldfashioned', nome: 'Old Fashioned', cat: 'Clássicos', copo: 'baixo', tempo: '3 min', nivel: 'Média', gelo: true, guarni: 'laranja', fundo: '#9c5a1e', pg: 15,
+      ing: [{ n: 'Açúcar', qtd: '1 cubo', ml: 6, cor: '#d9a55a' }, { n: 'Angostura', qtd: '2 gotas', ml: 4, cor: '#7a2a14' }, { n: 'Bourbon', qtd: '60 ml', ml: 60, cor: '#b8651d' }, { n: 'Casca de laranja', qtd: '1 tira' }],
+      passos: ['Molhe o cubo de açúcar com a angostura e um pouco de água e amasse.', 'Coloque uma pedra grande de gelo e o bourbon.', 'Mexa por 30 segundos e torça a casca de laranja por cima.'] },
+    { id: 'espresso', nome: 'Espresso Martini', cat: 'Clássicos', copo: 'martini', tempo: '4 min', nivel: 'Caprichado', gelo: false, guarni: 'cafe', fundo: '#5a3424', pg: 27,
+      ing: [{ n: 'Licor de café', qtd: '20 ml', ml: 20, cor: '#2a160e' }, { n: 'Café espresso', qtd: '30 ml', ml: 30, cor: '#3b2418' }, { n: 'Vodka', qtd: '50 ml', ml: 50, cor: '#4a2e20' }, { n: 'Espuma', qtd: 'da batida', ml: 10, cor: '#d9b48a' }],
+      passos: ['Faça o café e espere esfriar um pouco.', 'Bata tudo com muito gelo por 15 segundos, com força, para criar espuma.', 'Coe para a taça e coloque 3 grãos de café por cima.'] },
+    { id: 'sexbeach', nome: 'Sex on the Beach', cat: 'Tropicais', copo: 'alto', tempo: '3 min', nivel: 'Fácil', gelo: true, guarni: 'laranja', fundo: '#f26d5b', pg: 74,
+      ing: [{ n: 'Suco de cranberry', qtd: '40 ml', ml: 40, cor: '#c81d4a' }, { n: 'Licor de pêssego', qtd: '20 ml', ml: 20, cor: '#f08a5d' }, { n: 'Vodka', qtd: '40 ml', ml: 40, cor: '#f6a25e' }, { n: 'Suco de laranja', qtd: '40 ml', ml: 40, cor: '#f9b233' }],
+      passos: ['Encha o copo alto de gelo.', 'Coloque a vodka, o licor e o suco de laranja e mexa.', 'Despeje o cranberry por último, devagar, para ficar em degradê.'] },
+    { id: 'pinklemon', nome: 'Limonada rosa', cat: 'Sem álcool', copo: 'alto', tempo: '3 min', nivel: 'Fácil', gelo: true, guarni: 'limao', fundo: '#f48fb1', pg: 132,
+      ing: [{ n: 'Xarope de groselha', qtd: '20 ml', ml: 20, cor: '#d8204b' }, { n: 'Suco de limão', qtd: '30 ml', ml: 30, cor: '#f39bb4' }, { n: 'Xarope simples', qtd: '15 ml', ml: 15, cor: '#f7b9ca' }, { n: 'Água com gás', qtd: '120 ml', ml: 120, cor: '#fbd5df' }],
+      passos: ['Coloque a groselha no fundo do copo.', 'Encha de gelo e coloque o limão e o xarope.', 'Complete com água com gás e mexa só na hora de servir.'] },
+    { id: 'virgin', nome: 'Mojito sem álcool', cat: 'Sem álcool', copo: 'alto', tempo: '3 min', nivel: 'Fácil', gelo: true, guarni: 'hortela', fundo: '#2e8b57', pg: 135,
+      ing: [{ n: 'Hortelã', qtd: '10 folhas', ml: 8, cor: '#3fa34d' }, { n: 'Suco de limão', qtd: '25 ml', ml: 25, cor: '#d9ec7a' }, { n: 'Xarope simples', qtd: '20 ml', ml: 20, cor: '#eef3d6' }, { n: 'Água com gás', qtd: '150 ml', ml: 150, cor: '#e4f3ec' }],
+      passos: ['Bata de leve a hortelã com o limão e o xarope no copo.', 'Encha de gelo até a borda.', 'Complete com água com gás e mexa de baixo para cima.'] }
+  ];
+
+  // ---------- Bancada do topo ----------
+  const TOPO = ['caipirinha', 'aperol', 'negroni', 'mojito'];
+  const tabs = document.getElementById('tabs'), bench = document.getElementById('bench');
+  tabs.innerHTML = TOPO.map((id, k) => { const r = R.find(x => x.id === id); return `<button type="button" role="tab" id="t-${id}" data-id="${id}" aria-selected="${k === 0}" aria-controls="bench">${r.nome}</button>`; }).join('');
+  const listaDoses = r => r.ing.map(i => `<li><i style="background:${i.cor || 'transparent'}"></i><span>${i.n}</span><span class="mono">${i.qtd}</span></li>`).join('');
+  const mostra = id => {
+    const r = R.find(x => x.id === id);
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.id === id));
+    bench.setAttribute('aria-labelledby', 't-' + id);
+    bench.innerHTML = `<img class="copo" src="img/drinks/${r.id}.webp" alt="${r.nome} pronto para servir" width="800" height="800">
+      <div class="tit"><h3 id="b-nome">${r.nome}</h3><p class="meta">${COPOS[r.copo].nome} · ${r.tempo} · ${r.nivel}</p></div>
+      <ul class="doses">${listaDoses(r)}</ul>
+      <ol class="passos">${r.passos.map(p => `<li>${p}</li>`).join('')}</ol>`;
+  };
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { mostra(b.dataset.id); trackCustom('TocouDrink', { drink: b.dataset.id }); } });
+  tabs.addEventListener('keydown', e => {
+    if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+    const bs = [...tabs.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+    const n = bs[(i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length]; n.focus(); mostra(n.dataset.id);
+  });
+  mostra(TOPO[0]);
+
+  // ---------- Esteira infinita com as páginas do guia (img/cards/<id>.webp, 4:5) ----------
+  const fila = (el, lista) => {
+    el.innerHTML = lista.map(r => `<button type="button" class="arte" data-id="${r.id}"><img src="img/cards/${r.id}.webp" alt="Receita do guia: ${r.nome}, com ingredientes e passo a passo" width="644" height="800" loading="lazy" decoding="async"></button>`).join('');
+    // duplica as páginas para a volta não ter emenda (a animação anda metade do trilho)
+    [...el.children].forEach(b => { const c = b.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; c.querySelector('img').alt = ''; el.appendChild(c); });
+  };
+  fila(document.getElementById('fila1'), R.slice(0, 8));
+  fila(document.getElementById('fila2'), R.slice(8));
+  // no celular, segurar o dedo pausa a esteira
+  document.querySelectorAll('.esteira').forEach(est => {
+    let solta;
+    est.addEventListener('pointerdown', () => { clearTimeout(solta); est.classList.add('pausa'); });
+    const soltar = () => { clearTimeout(solta); solta = setTimeout(() => est.classList.remove('pausa'), 1200); };
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => est.addEventListener(ev, soltar));
+  });
+  // toque numa página para ampliar
+  const zoom = document.getElementById('zoom'), zoomImg = document.getElementById('zoom-img');
+  document.querySelectorAll('.arte').forEach(b => b.addEventListener('click', () => {
+    const r = R.find(x => x.id === b.dataset.id);
+    zoomImg.src = 'img/cards/' + r.id + '.webp'; zoomImg.alt = 'Receita do guia: ' + r.nome;
+    if (zoom.showModal) zoom.showModal();
+    trackCustom('AmpliouReceita', { drink: r.id });
+  }));
+  document.querySelectorAll('.foto').forEach(b => b.addEventListener('click', () => {
+    const img = b.querySelector('img');
+    zoomImg.src = b.dataset.src; zoomImg.alt = img.alt;
+    if (zoom.showModal) zoom.showModal();
+    trackCustom('AmpliouImpresso', { foto: b.dataset.src.split('/').pop() });
+  }));
+  document.getElementById('zoom-fechar').addEventListener('click', () => zoom.close());
+  zoom.addEventListener('click', e => { if (e.target === zoom) zoom.close(); });
+  // ---------- Pixel e checkout ----------
+  function track(ev, d) { try { if (window.fbq) fbq('track', ev, d); } catch (e) {} }
+  function trackCustom(ev, d) { try { if (window.fbq) fbq('trackCustom', ev, d); } catch (e) {} }
+
+  // UTMs e fbclid da primeira visita vão junto para o checkout
+  const PARAMS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck','fbclid','gclid','ttclid'];
+  const url0 = new URLSearchParams(location.search);
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('bc_params') || '{}'); } catch (e) {}
+  if (PARAMS.some(k => url0.get(k))) {
+    saved = {};
+    PARAMS.forEach(k => { if (url0.get(k)) saved[k] = url0.get(k); });
+    try { localStorage.setItem('bc_params', JSON.stringify(saved)); } catch (e) {}
+  }
+  const qs = new URLSearchParams(location.search);
+  Object.keys(saved).forEach(k => { if (!qs.get(k)) qs.set(k, saved[k]); });
+  const qsStr = qs.toString();
+
+  document.querySelectorAll('[data-checkout]').forEach(a => {
+    const url = CHECKOUT[a.dataset.checkout];
+    if (!url || url.includes('SEU-CHECKOUT')) return; // sem link configurado, o botão fica na seção de planos
+    a.href = url + (qsStr ? (url.includes('?') ? '&' : '?') + qsStr : '');
+    a.addEventListener('click', () => {
+      const p = PLANOS[a.dataset.checkout];
+      track('InitiateCheckout', { content_name: p.content_name, content_ids: [a.dataset.checkout], content_type: 'product', value: p.value, currency: 'BRL', num_items: 1 });
+    });
+  });
+  document.querySelectorAll('a[href="#planos"]:not([data-checkout])').forEach((a, i) => {
+    a.addEventListener('click', () => trackCustom('CliqueCTA', { posicao: a.closest('.sticky') ? 'barra-fixa' : 'botao-' + (i + 1) }));
+  });
+
+  // Visitante chegou nos planos (uma vez) e barra fixa no rodapé
+  const planos = document.getElementById('planos'), hero = document.querySelector('.hero'), sticky = document.getElementById('sticky');
+  if ('IntersectionObserver' in window) {
+    const viuPlanos = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { trackCustom('ViuPlanos'); viuPlanos.disconnect(); } }, { threshold: .3 });
+    viuPlanos.observe(planos);
+  }
+  const onScroll = () => {
+    const r = planos.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    sticky.classList.toggle('on', h.bottom < 0 && !(r.top < innerHeight && r.bottom > 0));
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+</script>
+</body>
+</html>
