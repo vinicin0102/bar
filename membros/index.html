@@ -78,7 +78,7 @@ main{max-width:760px;margin:0 auto;padding:20px 18px}
 .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(min-width:620px){.grade{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .drink{display:block;text-decoration:none;background:var(--gelo);border-radius:18px;overflow:hidden;border:2px solid var(--line);position:relative}
-.drink img{width:100%;aspect-ratio:1;object-fit:cover}
+.drink img,.drink .desenho{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}
 .drink div{padding:10px 12px 12px}
 .drink h3{font-size:16px}
 .drink small{color:var(--soft);font-size:13px}
@@ -94,7 +94,7 @@ main{max-width:760px;margin:0 auto;padding:20px 18px}
 
 /* receita */
 .voltar{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--soft);text-decoration:none;min-height:44px}
-.foto-r{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;max-width:420px}
+.foto-r{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:22px;max-width:420px;display:block}
 .rec-top{display:grid;gap:18px}
 @media(min-width:620px){.rec-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -189,7 +189,7 @@ dialog .contato-btns{margin-top:0}
   .folha h1{font-size:28pt}
   .folha .meta{color:#444;margin-top:2mm}
   .folha .corpo{display:grid;grid-template-columns:60mm 1fr;gap:8mm;align-items:start}
-  .folha .corpo img{width:60mm;height:60mm;object-fit:cover;border-radius:4mm}
+  .folha .corpo img,.folha .corpo svg{width:60mm;height:60mm;object-fit:cover;border-radius:4mm}
   .folha h2{font-family:Figtree,sans-serif;font-weight:800;font-size:15pt;margin:0 0 3mm}
   .folha ul li{display:flex;justify-content:space-between;border-bottom:1px dashed #999;padding:2mm 0}
   .folha ol{list-style:decimal;padding-left:6mm;margin-top:8mm}
@@ -370,6 +370,89 @@ dialog .contato-btns{margin-top:0}
   const COMECE = ['caipirinha', 'aperol', 'negroni', 'mojito'];
   const $ = s => document.querySelector(s);
 
+  // ---------- Desenho do copo (receitas que ainda não têm foto) ----------
+  // Cada camada é um ingrediente na proporção da dose em ml, com gelo, guarnição e borda de sal ou açúcar.
+  const FOTOS = new Set(BAR.FOTOS || R.map(r => r.id));
+  const temFoto = r => FOTOS.has(r.id);
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mistura = (a, b, t) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+  const TINTA = '#2b0f1f';
+  const pe = y => `<path d="M97 ${y} H103 V171 H97 Z" fill="#fff" fill-opacity=".7" stroke="${TINTA}" stroke-width="2.5"/><ellipse cx="100" cy="173" rx="27" ry="5" fill="#fff" fill-opacity=".7" stroke="${TINTA}" stroke-width="2.5"/>`;
+  const COPO = {
+    baixo: { corpo: 'M58 78 H142 L135 166 Q134 172 128 172 H72 Q66 172 65 166 Z', dentro: 'M63 82 H137 L131 158 Q130 162 126 162 H74 Q70 162 69 158 Z', y: [82, 162], aro: [58, 142, 78] },
+    alto: { corpo: 'M66 38 H134 L130 170 Q129 176 123 176 H77 Q71 176 70 170 Z', dentro: 'M71 42 H129 L125.5 163 Q125 167 121 167 H79 Q75 167 74.5 163 Z', y: [42, 167], aro: [66, 134, 38] },
+    taca: { corpo: 'M56 50 H144 Q150 112 116 132 Q104 138 100 138 Q96 138 84 132 Q50 112 56 50 Z', dentro: 'M61 55 H139 Q143 108 112 126 Q104 131 100 131 Q96 131 88 126 Q57 108 61 55 Z', y: [55, 131], aro: [56, 144, 50], extra: pe(137) },
+    coupe: { corpo: 'M44 72 H156 Q154 112 110 116 H90 Q46 112 44 72 Z', dentro: 'M50 76 H150 Q146 108 108 111 H92 Q54 108 50 76 Z', y: [76, 111], aro: [44, 156, 72], extra: pe(115) },
+    martini: { corpo: 'M44 56 H156 L103 116 H97 Z', dentro: 'M52 60 H148 L100 112 Z', y: [60, 112], aro: [44, 156, 56], extra: pe(115) },
+    caneca: { corpo: 'M60 66 H134 V164 Q134 172 126 172 H68 Q60 172 60 164 Z', dentro: 'M64 70 H130 V168 H64 Z', y: [70, 168], aro: [60, 134, 66], cheio: 1,
+      extra: '<path d="M60 82 H134 V164 Q134 172 126 172 H68 Q60 172 60 164 Z" fill="#c87533"/><path d="M70 90 V160" stroke="#f3b27a" stroke-width="5" stroke-linecap="round"/><path d="M134 88 H148 Q158 88 158 98 V134 Q158 144 148 144 H134" fill="none" stroke="#a85d26" stroke-width="8"/>' },
+    tulipa: { corpo: 'M68 36 Q58 80 78 112 Q90 130 86 152 L84 160 H116 L114 152 Q110 130 122 112 Q142 80 132 36 Z', dentro: 'M73 40 Q64 80 82 110 Q93 128 90 150 H110 Q107 128 118 110 Q136 80 127 40 Z', y: [40, 150], aro: [68, 132, 36],
+      extra: `<path d="M78 160 H122 Q127 168 120 172 H80 Q73 168 78 160 Z" fill="#fff" fill-opacity=".7" stroke="${TINTA}" stroke-width="2.5"/>` },
+    shot: { corpo: 'M74 96 H126 L120 166 Q119 172 113 172 H87 Q81 172 80 166 Z', dentro: 'M79 100 H121 L117 152 H83 Z', y: [100, 152], aro: [74, 126, 96] },
+    flute: { corpo: 'M84 32 H116 L113 122 Q112 136 100 138 Q88 136 87 122 Z', dentro: 'M88 36 H112 L109.5 120 Q109 130 100 131 Q91 130 90.5 120 Z', y: [36, 131], aro: [84, 116, 32], extra: pe(137) },
+    jarra: { corpo: 'M58 46 H138 L146 164 Q146 172 138 172 H62 Q54 172 54 164 Z', dentro: 'M62 50 H134 L141 164 H59 Z', y: [50, 164], aro: [58, 138, 46],
+      extra: `<path d="M58 46 L46 38 L64 41" fill="none" stroke="${TINTA}" stroke-width="3" stroke-linejoin="round"/><path d="M140 64 Q168 66 164 102 Q161 132 145 140" fill="none" stroke="${TINTA}" stroke-width="7" stroke-linecap="round"/>` }
+  };
+  const roda = (x, y, casca, polpa) => `<g transform="translate(${x} ${y})"><circle r="19" fill="${casca}"/><circle r="15" fill="${polpa}"/>${[0, 45, 90, 135].map(a => `<path d="M-14 0 H14" transform="rotate(${a})" stroke="${casca}" stroke-width="1.6"/>`).join('')}<circle r="3" fill="${casca}"/></g>`;
+  const folhas = (x, y, c) => `<g transform="translate(${x} ${y})">${[-35, 0, 35].map(a => `<ellipse cx="0" cy="-12" rx="6" ry="13" transform="rotate(${a})" fill="${c}" stroke="#24602d" stroke-width="1.2"/>`).join('')}</g>`;
+  const cacho = (x, y, c) => `<g transform="translate(${x} ${y})">${[[0, 0], [8, 2], [-8, 2], [4, 9], [-4, 9], [0, 16]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="5.5" fill="${c}" stroke="${TINTA}" stroke-opacity=".35"/>`).join('')}</g>`;
+  const fatia = (x, y, polpa, casca) => `<g transform="translate(${x} ${y})"><path d="M-17 6 L17 6 L0 -18 Z" fill="${polpa}"/><path d="M-17 6 H17" stroke="${casca}" stroke-width="5" stroke-linecap="round"/></g>`;
+  const guarnicao = (r, g, topo) => {
+    const [xe, xd, ya] = g.aro, x = xd - 2, y = ya, meio = (xe + xd) / 2;
+    switch (r.guarni) {
+      case 'limao': return roda(x, y, '#5f9a24', '#d4ee8a');
+      case 'laranja': return roda(x, y, '#e8720c', '#ffc46b');
+      case 'tangerina': return roda(x, y, '#f08a00', '#ffb347');
+      case 'kiwi': return `<g transform="translate(${x} ${y})"><circle r="18" fill="#7a5a2e"/><circle r="15" fill="#8cc63f"/><circle r="6" fill="#eaf5c8"/>${[...Array(10)].map((_, i) => `<circle cx="${(10 * Math.cos(i * .63)).toFixed(1)}" cy="${(10 * Math.sin(i * .63)).toFixed(1)}" r="1.3" fill="${TINTA}"/>`).join('')}</g>`;
+      case 'hortela': case 'manjericao': return folhas(meio + 16, y - 2, '#3fa34d');
+      case 'alecrim': return `<g transform="translate(${meio + 18} ${y - 4}) rotate(18)"><path d="M0 18 V-30" stroke="#5c6b3a" stroke-width="2.5"/>${[...Array(8)].map((_, i) => `<ellipse cx="${i % 2 ? 5 : -5}" cy="${12 - i * 5.5}" rx="5" ry="1.8" transform="rotate(${i % 2 ? -30 : 30} ${i % 2 ? 5 : -5} ${12 - i * 5.5})" fill="#4f7a4a"/>`).join('')}</g>`;
+      case 'abacaxi': return `<g transform="translate(${x} ${y})"><path d="M0 -14 L-6 -30 L0 -21 L5 -33 L4 -17 Z" fill="#3fa34d"/></g>` + fatia(x, y, '#f7d354', '#d99a1b');
+      case 'manga': return fatia(x, y, '#ffb000', '#7bb03a');
+      case 'melancia': return fatia(x, y, '#f25f5c', '#3fa34d');
+      case 'cereja': return `<g transform="translate(${x - 4} ${y - 4})"><path d="M0 -6 Q4 -26 16 -30" stroke="#3a5a1a" stroke-width="2.5" fill="none"/><circle r="9" fill="#c8102e"/><circle cx="-3" cy="-3" r="2.5" fill="#fff" opacity=".6"/></g>`;
+      case 'morango': return `<g transform="translate(${x} ${y})"><path d="M0 15 C-17 4 -15 -10 0 -8 C15 -10 17 4 0 15 Z" fill="#e0334b"/><path d="M-9 -9 L0 -4 L9 -9 L4 -14 L0 -9 L-4 -14 Z" fill="#3fa34d"/>${[[-5, -1], [4, 0], [0, 6], [-3, 9], [6, 6]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.2" fill="#ffe08a"/>`).join('')}</g>`;
+      case 'amora': return cacho(x, y - 6, '#4a1942');
+      case 'uva': return cacho(x, y - 6, '#6b2d5c');
+      case 'maracuja': return `<g transform="translate(${x} ${y})"><circle r="17" fill="#6b2d5c"/><circle r="13" fill="#f5c518"/>${[[-5, -4], [4, -6], [6, 3], [-2, 5], [-7, 3], [1, -1]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.8" fill="${TINTA}"/>`).join('')}</g>`;
+      case 'caju': return `<g transform="translate(${x} ${y})"><ellipse rx="11" ry="15" fill="#f6a640"/><path d="M-7 -13 Q0 -28 9 -16 Z" fill="#8b5a2b"/></g>`;
+      case 'gengibre': return `<g transform="translate(${x} ${y})"><ellipse rx="14" ry="11" fill="#f0d9a0" stroke="#c9a45c" stroke-width="2"/><ellipse rx="7" ry="5" fill="none" stroke="#c9a45c"/></g>`;
+      case 'canela': return `<g transform="translate(${x - 10} ${y - 6}) rotate(22)"><rect x="-5" y="-34" width="10" height="52" rx="4" fill="#8b4513"/><path d="M0 -32 V16" stroke="#5c2d0c" stroke-width="1.5"/></g>`;
+      case 'cafe': return [-12, 0, 12].map(d => `<g transform="translate(${meio + d} ${topo + 4}) rotate(${d * 2})"><ellipse rx="6" ry="4.2" fill="#3b2418"/><path d="M-5 0 H5" stroke="#8a5a3b" stroke-width="1.2"/></g>`).join('');
+      case 'azeitona': return `<path d="M${xd - 8} ${ya - 24} L${meio} ${topo + 26}" stroke="#8b5a2b" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="${meio + 6}" cy="${topo + 16}" rx="8" ry="10" fill="#6b8e23" stroke="#3f5a12" stroke-width="1.5"/><circle cx="${meio + 6}" cy="${topo + 10}" r="2.8" fill="#d8204b"/>`;
+      default: return '';
+    }
+  };
+  let nDesenho = 0;
+  const desenho = (r, cls = '', rotulo = '') => {
+    const g = COPO[r.copo] || COPO.baixo, k = 'vidro' + (++nDesenho);
+    const [yT, yB] = g.y, topo = yB - (g.cheio || .86) * (yB - yT), claro = mistura(r.fundo, '#ffffff', .4);
+    const doses = r.ing.filter(i => i.ml), total = doses.reduce((s, i) => s + i.ml, 0);
+    let y = yB, liquido = '';
+    (total ? doses : [{ ml: 1 }]).forEach(i => {
+      const h = (yB - topo) * i.ml / (total || 1);
+      liquido += `<rect x="0" y="${(y - h).toFixed(1)}" width="200" height="${(h + .6).toFixed(1)}" fill="${i.cor || claro}"/>`;
+      y -= h;
+    });
+    liquido += `<rect x="0" y="${topo.toFixed(1)}" width="200" height="2.5" fill="#fff" opacity=".5"/>`;
+    const cubos = r.gelo ? [[-20, 4, 12], [6, 1, -8], [-6, 22, 20]].map(([dx, dy, a]) => `<rect x="${89 + dx}" y="${(topo + dy).toFixed(1)}" width="22" height="22" rx="5" transform="rotate(${a} ${100 + dx} ${(topo + dy + 11).toFixed(1)})" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-opacity=".85" stroke-width="1.5"/>`).join('') : '';
+    const [xe, xd, ya] = g.aro;
+    const borda = r.borda || r.ing.some(i => i.qtd === 'na borda') ? `<path d="M${xe + 3} ${ya} H${xd - 3}" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1.5 3.2"/>` : '';
+    return `<svg class="${cls} desenho" viewBox="0 0 200 200" ${rotulo ? `role="img" aria-label="${rotulo}"` : 'aria-hidden="true"'}>
+      <defs><clipPath id="${k}"><path d="${g.dentro}"/></clipPath></defs>
+      <rect width="200" height="200" fill="${mistura(r.fundo, '#ffffff', .8)}"/>
+      <circle cx="100" cy="108" r="78" fill="${r.fundo}" opacity=".28"/>
+      <ellipse cx="100" cy="179" rx="50" ry="6" fill="${TINTA}" opacity=".12"/>
+      <path d="${g.corpo}" fill="#fff" fill-opacity=".4"/>
+      <g clip-path="url(#${k})">${liquido}${cubos}</g>
+      ${g.extra || ''}
+      <path d="${g.corpo}" fill="none" stroke="${TINTA}" stroke-width="3" stroke-linejoin="round"/>
+      ${borda}${guarnicao(r, g, topo)}
+    </svg>`;
+  };
+  const foto = (r, cls = '', rotulo = '', extra = '') => temFoto(r)
+    ? `<img${cls ? ` class="${cls}"` : ''} src="${IMG(r.id)}" alt="${rotulo}" ${extra}>`
+    : desenho(r, cls, rotulo ? `Ilustração: ${r.nome}, com a dose de cada ingrediente` : '');
+
   // ---------- "Já fiz" (fica salvo neste aparelho) ----------
   const CHAVE = 'bar-em-casa-feitos';
   const feitos = new Set(JSON.parse(localStorage.getItem(CHAVE) || '[]'));
@@ -382,7 +465,7 @@ dialog .contato-btns{margin-top:0}
 
   const cartao = r => `<a class="drink" href="#/receita/${r.id}">
       ${feitos.has(r.id) ? '<span class="feito">Já fiz</span>' : ''}
-      <img src="${IMG(r.id)}" alt="" width="800" height="800" loading="lazy">
+      ${foto(r, '', '', 'width="800" height="800" loading="lazy"')}
       <div><h3>${r.nome}</h3><small>${r.tempo} · ${r.nivel}</small></div></a>`;
 
   // ---------- Lista de receitas ----------
@@ -410,7 +493,7 @@ dialog .contato-btns{margin-top:0}
     $('#v-receita').innerHTML = `
       <a class="voltar" href="#/receitas">← Todas as receitas</a>
       <div class="rec-top">
-        <img class="foto-r" src="${IMG(r.id)}" alt="${r.nome} pronto para servir" width="800" height="800">
+        ${foto(r, 'foto-r', r.nome + ' pronto para servir', 'width="800" height="800"')}
         <div>
           <h1 id="t-receita" tabindex="-1">${r.nome}</h1>
           <div class="tags"><span>${r.cat}</span><span>${COPOS[r.copo].nome}</span><span>${r.tempo}</span><span>${r.nivel}</span></div>
@@ -423,10 +506,10 @@ dialog .contato-btns{margin-top:0}
       </div>
       <div class="bloco"><h2>Você vai precisar</h2><ul class="ing">${r.ing.map(x => `<li><span>${x.n}</span><span class="mono">${x.qtd}</span></li>`).join('')}</ul></div>
       <div class="bloco"><h2>Passo a passo</h2><ol class="modo">${r.passos.map(p => `<li><span>${p}</span></li>`).join('')}</ol></div>
-      <div class="bloco"><h2>Card da receita</h2>
+      ${temFoto(r) ? `<div class="bloco"><h2>Card da receita</h2>
         <img class="card-r" src="${CARD(r.id)}" alt="Card ilustrado da receita de ${r.nome}" width="644" height="800" loading="lazy">
         <button type="button" class="btn sec" data-acao="imprimir-card">Imprimir o card ilustrado</button>
-      </div>
+      </div>` : ''}
       <nav class="nav-r" aria-label="Outras receitas">
         <a href="#/receita/${ant.id}"><small>← Anterior</small>${ant.nome}</a>
         <a href="#/receita/${prox.id}"><small>Próxima →</small>${prox.nome}</a>
@@ -453,7 +536,7 @@ dialog .contato-btns{margin-top:0}
     ? `<section class="folha card"><img src="${CARD(r.id)}" alt=""></section>`
     : `<section class="folha">
         <header><div><h1>${r.nome}</h1><p class="meta">${COPOS[r.copo].nome} · ${r.tempo} · ${r.nivel}</p></div><img src="icones/logo.webp" alt=""></header>
-        <div class="corpo"><img src="${IMG(r.id)}" alt="">
+        <div class="corpo">${foto(r)}
           <div><h2>Você vai precisar</h2><ul>${r.ing.map(x => `<li><span>${x.n}</span><span>${x.qtd}</span></li>`).join('')}</ul></div></div>
         <ol>${r.passos.map(p => `<li>${p}</li>`).join('')}</ol>
         <footer>Bar em Casa · Beba com moderação. Se beber, não dirija.</footer>

@@ -703,7 +703,7 @@ footer b{color:#fff}
     a.href = url + (qsStr ? (url.includes('?') ? '&' : '?') + qsStr : '');
     a.addEventListener('click', () => {
       const p = PLANOS[a.dataset.checkout];
-      track('InitiateCheckout', { content_name: p.content_name, content_ids: [a.dataset.checkout], content_type: 'product', value: p.value, currency: 'BRL', num_items: 1 });
+      trackCustom('CliqueComprar', { content_name: p.content_name, content_ids: [a.dataset.checkout], value: p.value, currency: 'BRL' }); // a finalização de compra iniciada (InitiateCheckout) quem manda é o checkout da Cakto
     });
   });
   document.querySelectorAll('a[href="#planos"]:not([data-checkout])').forEach((a, i) => {

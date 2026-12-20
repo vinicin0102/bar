@@ -5,7 +5,7 @@ Página estática (HTML + imagens) do guia **Bar em Casa · 150 drinks do básic
 - `index.html`: a página de vendas (estilo e script no próprio arquivo).
 - `membros/`: a área de membros (app que o cliente salva na tela do celular): boas-vindas, receitas com Imprimir e Abrir no celular, aulas com certificado, e contato.
   - `membros/aulas.js`: as aulas do curso. Cole em cada aula o link do vídeo (YouTube não listado, Vimeo ou o embed do Panda Video).
-  - `membros/receitas.js`: as receitas. Para incluir mais, copie um bloco e ponha a foto em `img/drinks/<id>.webp` e o card em `img/cards/<id>.webp`.
+  - `membros/receitas.js`: as 150 receitas. As 16 primeiras têm foto; as outras aparecem com um desenho do copo feito a partir das doses. Para pôr foto numa receita, salve em `img/drinks/<id>.webp` e o card em `img/cards/<id>.webp` e inclua o id em `BAR.FOTOS`.
 - `img/`: mockup, cards das receitas, fotos dos drinks e fotos dos impressos.
 
 Oferta: Bar em Casa (150 drinks) por R$ 17,90 e Formação Completa (receitas + curso com 50+ videoaulas, certificado, contato e 4 bônus) por R$ 27,90.
