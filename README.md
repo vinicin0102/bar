@@ -1,12 +1,17 @@
-# Bar em Casa · página de vendas
+# Bar em Casa · página de vendas e área de membros
 
 Página estática (HTML + imagens) do guia **Bar em Casa · 150 drinks do básico ao alto padrão**.
 
-- `index.html`: a página inteira (estilo e script no próprio arquivo).
+- `index.html`: a página de vendas (estilo e script no próprio arquivo).
+- `membros/`: a área de membros (app que o cliente salva na tela do celular): boas-vindas, receitas com Imprimir e Abrir no celular, e contato.
+  - `membros/receitas.js`: as receitas. Para incluir mais, copie um bloco e ponha a foto em `img/drinks/<id>.webp` e o card em `img/cards/<id>.webp`.
 - `img/`: mockup, cards das receitas, fotos dos drinks e fotos dos impressos.
 
 Oferta: Bar em Casa (150 drinks) por R$ 17,90 e Formação Completa (receitas + curso com 50+ videoaulas, certificado, contato e 4 bônus) por R$ 27,90.
 
-Antes de publicar, preencha no fim do `index.html`:
-- `CHECKOUT.basico` e `CHECKOUT.completo` com os links de pagamento;
-- `PIXEL_ID` (no topo) com o ID do Meta Pixel, se for usar.
+Antes de publicar, preencha:
+- no fim do `index.html`: `CHECKOUT.basico` e `CHECKOUT.completo` com os links de pagamento;
+- no topo do `index.html`: `PIXEL_ID` com o ID do Meta Pixel, se for usar;
+- em `membros/index.html`: `CONTATO.whatsapp` (só números, com 55 e DDD) e `CONTATO.email`.
+
+O link da área de membros que vai no e-mail de acesso é `<seu-site>/membros/`.
