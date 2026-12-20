@@ -182,13 +182,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .total{margin-top:18px;font-weight:800;font-size:18px}
 .total .mono{color:var(--spritz)}
 
-/* BAR DE CASA */
-.casa{background:var(--tint)}
-.troca{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
-.troca div{background:var(--gelo);border-radius:16px;padding:16px 18px}
-.troca s{color:var(--soft);font-size:15px;display:block}
-.troca b{display:block;font-size:18px;margin:2px 0}
-.troca span{color:var(--soft);font-size:15px}
+/* CERTIFICADO */
+.cert-sec{background:var(--bitter);color:#fbefe6}
+.cert-sec .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cert-sec .eyebrow{color:var(--lima);font-weight:800;font-size:15px;margin-bottom:8px}
+.cert-sec h2{color:#fff}
+.cert-sec .lead{color:#d9c2cb}
+.cert-lista{list-style:none;padding:0;margin:20px 0 0}
+.cert-lista li{padding:8px 0 8px 30px;position:relative;color:#fbefe6;border-bottom:1px dashed rgba(255,255,255,.14)}
+.cert-lista li::before{content:"✓";position:absolute;left:4px;color:var(--lima);font-weight:800}
+.cert-img{margin:0;transform:rotate(-2deg)}
+.cert-img img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 8px rgba(255,255,255,.06)}
+@media(max-width:900px){.cert-sec .wrap{grid-template-columns:minmax(0,1fr)}.cert-img{transform:rotate(-1.5deg)}}
+@media(prefers-reduced-motion:reduce){.cert-img{transform:none}}
 
 /* PARA QUEM */
 .who .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
@@ -252,13 +258,13 @@ footer b{color:#fff}
 .sticky span{font-weight:700;font-size:15px}
 .sticky .btn{font-size:16px;padding:11px 20px;box-shadow:none}
 
-@media(max-width:980px){.caps,.bgrid,.bgrid.tres{grid-template-columns:repeat(2,minmax(0,1fr))}.troca{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.caps,.bgrid,.bgrid.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){
   .hero .wrap,.why .wrap,.who .wrap,.prova .wrap{grid-template-columns:minmax(0,1fr)}
   .hero .copy{display:contents}.hero h1{order:1}.hero .sub{order:2}.hero .vitrine{order:3;max-width:420px;margin:4px auto 8px}.hero .cta{order:4}
 }
 @media(max-width:600px){
-  .pgrid,.troca{grid-template-columns:minmax(0,1fr)}
+  .pgrid{grid-template-columns:minmax(0,1fr)}
   .bench{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);grid-template-areas:"copo tit" "doses doses" "passos passos";gap:0 12px;align-items:center}
   .bench .copo{max-width:140px;border-radius:14px}
   .bench h3{font-size:24px}
@@ -401,18 +407,21 @@ footer b{color:#fff}
   </div>
 </section>
 
-<section class="casa band">
+<section class="cert-sec band" aria-labelledby="cert-t">
   <div class="wrap">
-    <h2>Você não precisa montar um bar</h2>
-    <p class="lead">O guia começa com o que dá para usar no lugar de cada utensílio de bartender. A maioria já está na sua cozinha.</p>
-    <div class="troca">
-      <div><s>Coqueteleira</s><b>Pote de vidro com tampa</b><span>Bate do mesmo jeito. Segure a tampa com um pano.</span></div>
-      <div><s>Dosador (jigger)</s><b>Colher de sopa</b><span>Uma colher de sopa tem 15 ml. O guia traz a conversão.</span></div>
-      <div><s>Socador</s><b>Cabo de colher de pau</b><span>Para macerar o limão e a hortelã no copo.</span></div>
-      <div><s>Coador de bar</s><b>Peneira de chá</b><span>Segura o gelo picado e os pedaços de fruta.</span></div>
-      <div><s>Bailarina</s><b>Colher de cabo longo</b><span>Para mexer os drinks que não vão na coqueteleira.</span></div>
-      <div><s>Xarope comprado</s><b>Açúcar e água</b><span>Xarope simples em 2 minutos, com a receita no guia.</span></div>
+    <div>
+      <p class="eyebrow">Plano Formação Completa</p>
+      <h2 id="cert-t">No final, seu certificado assinado pelo Vinicius</h2>
+      <p class="lead">Terminou as aulas? O certificado é liberado na sua área de membros, com o seu nome, pronto para imprimir ou salvar em PDF.</p>
+      <ul class="cert-lista">
+        <li>Com o seu nome completo</li>
+        <li>Assinado por Vinicius Gonzales, mixólogo e bartender há mais de 20 anos</li>
+        <li>Mais de 50 videoaulas de drinks, ervas, aromas e drinks autorais</li>
+      </ul>
     </div>
+    <figure class="cert-img">
+      <img src="img/certificado.webp" alt="Certificado de conclusão da Formação Completa em Mixologia do Bar em Casa, com o nome do aluno e a assinatura de Vinicius Gonzales" width="1600" height="1131" loading="lazy" decoding="async">
+    </figure>
   </div>
 </section>
 
