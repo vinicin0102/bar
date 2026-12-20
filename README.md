@@ -3,7 +3,8 @@
 Página estática (HTML + imagens) do guia **Bar em Casa · 150 drinks do básico ao alto padrão**.
 
 - `index.html`: a página de vendas (estilo e script no próprio arquivo).
-- `membros/`: a área de membros (app que o cliente salva na tela do celular): boas-vindas, receitas com Imprimir e Abrir no celular, e contato.
+- `membros/`: a área de membros (app que o cliente salva na tela do celular): boas-vindas, receitas com Imprimir e Abrir no celular, aulas com certificado, e contato.
+  - `membros/aulas.js`: as aulas do curso. Cole em cada aula o link do vídeo (YouTube não listado, Vimeo ou o embed do Panda Video).
   - `membros/receitas.js`: as receitas. Para incluir mais, copie um bloco e ponha a foto em `img/drinks/<id>.webp` e o card em `img/cards/<id>.webp`.
 - `img/`: mockup, cards das receitas, fotos dos drinks e fotos dos impressos.
 

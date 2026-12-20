@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Bar em Casa">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Great+Vibes&family=Figtree:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fffaf5,#1a0d14);--ink:light-dark(#2b0f1f,#fbefe6);--soft:light-dark(#6a4f5b,#c7b2ba);
@@ -45,7 +45,7 @@ main{max-width:760px;margin:0 auto;padding:20px 18px}
 .bloco{margin-top:30px}
 
 /* abas de baixo */
-.abas{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(420px,calc(100% - 24px));height:var(--nav-h);background:var(--bitter);border-radius:22px;padding:6px;box-shadow:0 14px 34px rgba(43,15,31,.35)}
+.abas{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(480px,calc(100% - 24px));height:var(--nav-h);background:var(--bitter);border-radius:22px;padding:6px;box-shadow:0 14px 34px rgba(43,15,31,.35)}
 .abas a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:16px;color:#d9c2cb;text-decoration:none;font-size:13px;font-weight:700}
 .abas svg{width:24px;height:24px}
 .abas a[aria-current="page"]{background:var(--lima);color:var(--bitter)}
@@ -135,6 +135,46 @@ dialog .contato-btns{margin-top:0}
 .aviso{position:fixed;left:50%;bottom:calc(var(--nav-h) + 26px);transform:translateX(-50%);background:var(--bitter);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
 .aviso.on{opacity:1}
 
+
+/* aulas */
+.curso{background:var(--bitter);color:#fbefe6;border-radius:24px;padding:22px}
+.curso .eyebrow{color:var(--lima);font-weight:800;font-size:14px;margin-bottom:6px}
+.curso h1{color:#fff;font-size:clamp(26px,6vw,34px)}
+.curso p{color:#d9c2cb;font-size:15.5px;margin-top:8px}
+.curso .barra{background:rgba(255,255,255,.15)}
+.curso .contagem{margin-top:16px;font-weight:700}
+.curso .contagem b{color:var(--lima)}
+.continuar{margin-top:16px;width:100%}
+.modulo{margin-top:28px}
+.modulo h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.modulo h2 small{font:600 13px "IBM Plex Mono",monospace;color:var(--soft);white-space:nowrap}
+.lista-aulas{display:grid;gap:8px}
+.lista-aulas a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;background:var(--gelo);border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:60px}
+.lista-aulas .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--spritz2)}
+.lista-aulas .ic svg{width:18px;height:18px}
+.lista-aulas .ok .ic{background:var(--menta);color:#fff}
+.lista-aulas .t{font-weight:700;line-height:1.3}
+.lista-aulas small{color:var(--soft);font-size:13px;white-space:nowrap}
+.lista-aulas a[aria-current="page"]{border-color:var(--spritz)}
+.cert{margin-top:28px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;background:var(--gelo);border:2px dashed var(--line);border-radius:20px;padding:18px}
+.cert .selo{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-size:26px}
+.cert p{color:var(--soft);font-size:15px}
+.cert .btn{grid-column:1/-1}
+.cert.liberado{border-style:solid;border-color:var(--lima2);background:color-mix(in srgb,var(--lima) 18%,var(--gelo))}
+.cert.liberado .selo{background:var(--lima)}
+.player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--bitter)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.em-breve{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#d9c2cb;padding:20px;font-weight:700}
+.em-breve span{display:block;font:400 26px Shrikhand,serif;color:#fff;margin-bottom:4px}
+.aula-info{margin-top:16px}
+.aula-info .mod{color:var(--spritz2);font-weight:800;font-size:14px}
+.aula-info h1{font-size:clamp(24px,5.6vw,32px);margin-top:4px}
+.aula-acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.aula-acoes .material{grid-column:1/-1}
+.cert-form label{display:block;font-weight:700;margin-bottom:6px}
+.cert-form input{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;font:inherit;margin-bottom:14px}
+.cert-form .btn{width:100%}
+
 /* impressão */
 #impressao{display:none}
 @media print{
@@ -156,8 +196,19 @@ dialog .contato-btns{margin-top:0}
   .folha ol li{margin-bottom:3mm}
   .folha.card img{width:100%;height:auto;max-height:250mm;object-fit:contain}
   .folha footer{margin-top:10mm;font-size:9pt;color:#666}
+  @page cert{size:A4 landscape;margin:0}
+  .folha.certificado{page:cert;height:210mm;padding:16mm;font-family:Figtree,sans-serif;color:#2b0f1f}
+  .certificado .moldura{height:100%;border:3px solid #2b0f1f;outline:1.5mm solid #ff6b35;outline-offset:-6mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14mm 24mm;position:relative}
+  .certificado img{width:30mm;margin-bottom:5mm;border-radius:3mm}
+  .certificado .tipo{font:600 11pt "IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#e2531f}
+  .certificado h1{font:400 34pt Shrikhand,serif;margin:3mm 0 5mm}
+  .certificado .txt{font-size:14pt;max-width:200mm;line-height:1.5}
+  .certificado .nome{font:400 30pt Shrikhand,serif;margin:4mm 0;border-bottom:1px solid #2b0f1f;padding:0 10mm 2mm}
+  .certificado .rodape{display:flex;justify-content:space-between;align-items:end;width:100%;margin-top:10mm;font-size:11pt}
+  .certificado .assina{text-align:center;min-width:80mm}
+  .certificado .assina i{display:block;font:400 30pt "Great Vibes",cursive;line-height:1;border-bottom:1px solid #2b0f1f;padding-bottom:2mm;margin-bottom:2mm}
 }
-.demo #qtd,.demo .progresso{display:none}
+.demo #qtd,.demo .progresso,.demo .curso .contagem,.demo .curso .barra,.demo .lista-aulas small,.demo .modulo h2 small{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -195,6 +246,7 @@ dialog .contato-btns{margin-top:0}
         <li><div><h3>Escolha um drink</h3><p>Na aba Receitas, busque pelo nome ou filtre por tipo: clássicos, brasileiros, tropicais, sem álcool…</p></div></li>
         <li><div><h3>Imprima ou abra no celular</h3><p>Toda receita tem os dois botões. Imprima as suas favoritas e deixe perto do bar, ou mande para o celular e apoie na bancada.</p></div></li>
         <li><div><h3>Marque “Já fiz”</h3><p>Depois de preparar, marque a receita. Seu progresso aparece aqui no início.</p></div></li>
+        <li><div><h3>Assista às aulas</h3><p>No plano Formação Completa, a aba Aulas tem o curso. Assista na ordem e marque cada aula como assistida: no final, o seu certificado é liberado.</p></div></li>
         <li><div><h3>Ficou com dúvida? Chame no Contato</h3><p>Mande o nome do drink e uma foto de como ficou. A resposta vem direto do Vinicius.</p></div></li>
       </ol>
     </div>
@@ -225,6 +277,23 @@ dialog .contato-btns{margin-top:0}
 
   <!-- RECEITA -->
   <section class="view" id="v-receita" aria-labelledby="t-receita" hidden></section>
+
+  <!-- AULAS -->
+  <section class="view" id="v-aulas" aria-labelledby="t-aulas" hidden>
+    <div class="curso">
+      <p class="eyebrow">Plano Formação Completa</p>
+      <h1 id="t-aulas" tabindex="-1">Suas aulas</h1>
+      <p>Assista na ordem, no seu ritmo. Ao terminar cada aula, marque como assistida: quando todas estiverem marcadas, o seu certificado é liberado.</p>
+      <p class="contagem" id="aulas-contagem" aria-live="polite"></p>
+      <div class="barra"><i id="aulas-barra"></i></div>
+      <a class="btn continuar" id="aulas-continuar" href="#/aulas">Começar a primeira aula</a>
+    </div>
+    <div id="modulos"></div>
+    <div class="cert" id="cert-card"></div>
+  </section>
+
+  <!-- UMA AULA -->
+  <section class="view" id="v-aula" aria-labelledby="t-aula" hidden></section>
 
   <!-- CONTATO -->
   <section class="view" id="v-contato" aria-labelledby="t-contato" hidden>
@@ -257,6 +326,7 @@ dialog .contato-btns{margin-top:0}
 <nav class="abas" aria-label="Menu">
   <a href="#/inicio" data-aba="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
   <a href="#/receitas" data-aba="receitas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h14l-6 8v7l3 3H8l3-3v-7z"/></svg>Receitas</a>
+  <a href="#/aulas" data-aba="aulas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Aulas</a>
   <a href="#/contato" data-aba="contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5 5.5 16A8 8 0 1 1 21 12z"/></svg>Contato</a>
 </nav>
 
@@ -271,10 +341,22 @@ dialog .contato-btns{margin-top:0}
   </div>
 </dialog>
 
+<dialog id="cert-dialog" aria-labelledby="cert-t">
+  <button type="button" class="fechar" id="cert-fechar" aria-label="Fechar">✕</button>
+  <h2 id="cert-t">Seu certificado</h2>
+  <p>Digite o seu nome como quer que apareça no certificado. Depois escolha a impressora ou “Salvar como PDF”.</p>
+  <form class="cert-form" id="cert-form">
+    <label for="cert-nome">Nome completo</label>
+    <input id="cert-nome" name="nome" autocomplete="name" required minlength="3">
+    <button type="submit" class="btn">Gerar certificado</button>
+  </form>
+</dialog>
+
 <div class="aviso" id="aviso" role="status"></div>
 <div id="impressao"></div>
 
 <script src="receitas.js"></script>
+<script src="aulas.js"></script>
 <script>
 {
   // ---------- Configure aqui ----------
@@ -376,9 +458,10 @@ dialog .contato-btns{margin-top:0}
         <ol>${r.passos.map(p => `<li>${p}</li>`).join('')}</ol>
         <footer>Bar em Casa · Beba com moderação. Se beber, não dirija.</footer>
       </section>`;
-  const imprime = async (rs, modo) => {
+  const imprime = (rs, modo) => imprimeHTML(rs.map(r => folha(r, modo)).join(''));
+  const imprimeHTML = async html => {
     const box = $('#impressao');
-    box.innerHTML = rs.map(r => folha(r, modo)).join('');
+    box.innerHTML = html;
     aviso('Preparando a impressão…');
     await Promise.all([...box.querySelectorAll('img')].map(img => img.decode().catch(() => {})));
     window.print();
@@ -408,6 +491,99 @@ dialog .contato-btns{margin-top:0}
     (CONTATO.email ? `<a class="btn sec" href="mailto:${CONTATO.email}?subject=${encodeURIComponent('Dúvida · Bar em Casa')}">Mandar e-mail</a>` : '');
   if (!CONTATO.whatsapp) console.warn('Bar em Casa: configure CONTATO.whatsapp em membros/index.html');
 
+  // ---------- Aulas (lista em aulas.js) ----------
+  const CURSO = BAR.CURSO;
+  const AULAS = CURSO.modulos.flatMap((m, mi) => m.aulas.map((a, ai) => ({ ...a, mi, ai, modulo: m.titulo })));
+  const CHAVE_AULAS = 'bar-em-casa-aulas';
+  const vistas = new Set(JSON.parse(localStorage.getItem(CHAVE_AULAS) || '[]'));
+  const salvaVistas = () => localStorage.setItem(CHAVE_AULAS, JSON.stringify([...vistas]));
+  const nVistas = () => AULAS.filter(a => vistas.has(a.id)).length;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  // aceita link do YouTube, do Vimeo ou o link de incorporação de outra plataforma (Panda Video etc.)
+  const embed = url => {
+    if (!url) return '';
+    let m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+    if (m) return `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&modestbranding=1&playsinline=1`;
+    m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
+    if (m) return `https://player.vimeo.com/video/${m[1]}${m[2] ? '?h=' + m[2] : ''}`;
+    return url;
+  };
+  const IC_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const IC_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+  const linhaAula = (a, atual) => `<li><a href="#/aula/${a.id}" class="${vistas.has(a.id) ? 'ok' : ''}" ${a.id === atual ? 'aria-current="page"' : ''}>
+      <span class="ic">${vistas.has(a.id) ? IC_OK : IC_PLAY}</span>
+      <span class="t">${a.titulo}<span class="sr">${vistas.has(a.id) ? ' (assistida)' : ''}</span></span>
+      <small>${a.video ? a.duracao || '' : 'Em breve'}</small></a></li>`;
+
+  const certCard = () => {
+    const falta = AULAS.length - nVistas(), card = $('#cert-card');
+    card.classList.toggle('liberado', falta === 0);
+    card.innerHTML = falta === 0
+      ? `<span class="selo" aria-hidden="true">🎓</span><div><h3>Certificado liberado</h3><p>Parabéns, você concluiu todas as aulas. Gere o seu certificado assinado pelo ${CURSO.professor}.</p></div>
+         <button type="button" class="btn" data-acao="certificado">Gerar meu certificado</button>`
+      : `<span class="selo" aria-hidden="true">🎓</span><div><h3>Certificado de conclusão</h3><p>Falta${falta > 1 ? 'm' : ''} ${falta} aula${falta > 1 ? 's' : ''} para liberar o seu certificado, assinado pelo ${CURSO.professor}.</p></div>`;
+  };
+  const telaAulas = () => {
+    const n = nVistas(), prox = AULAS.find(a => !vistas.has(a.id));
+    $('#aulas-contagem').innerHTML = `<b>${n}</b> de ${AULAS.length} aulas assistidas`;
+    $('#aulas-barra').style.width = (100 * n / AULAS.length) + '%';
+    const c = $('#aulas-continuar');
+    c.hidden = !prox;
+    if (prox) { c.href = '#/aula/' + prox.id; c.textContent = n ? 'Continuar de onde parei' : 'Começar a primeira aula'; }
+    $('#modulos').innerHTML = CURSO.modulos.map((m, mi) => {
+      const as = AULAS.filter(a => a.mi === mi);
+      return `<section class="modulo"><h2>${m.titulo} <small>${as.filter(a => vistas.has(a.id)).length}/${as.length}</small></h2>
+        <ul class="lista-aulas">${as.map(a => linhaAula(a)).join('')}</ul></section>`;
+    }).join('');
+    certCard();
+  };
+  const telaAula = id => {
+    const i = AULAS.findIndex(a => a.id === id); if (i < 0) return false;
+    const a = AULAS[i], prox = AULAS[i + 1], src = embed(a.video), doMod = AULAS.filter(x => x.mi === a.mi);
+    $('#v-aula').innerHTML = `
+      <a class="voltar" href="#/aulas">← Todas as aulas</a>
+      <div class="player">${src
+        ? `<iframe src="${esc(src)}" title="Vídeo: ${esc(a.titulo)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`
+        : '<div class="em-breve"><div><span>Em breve</span>Esta aula ainda está sendo preparada.</div></div>'}</div>
+      <div class="aula-info"><p class="mod">${a.modulo} · Aula ${a.ai + 1} de ${doMod.length}</p><h1 id="t-aula" tabindex="-1">${a.titulo}</h1></div>
+      <div class="aula-acoes">
+        <button type="button" class="btn ${vistas.has(a.id) ? '' : 'sec'}" data-acao="assistida" aria-pressed="${vistas.has(a.id)}">${vistas.has(a.id) ? '✓ Assistida' : 'Marcar como assistida'}</button>
+        ${prox ? `<a class="btn sec" href="#/aula/${prox.id}">Próxima aula →</a>` : '<a class="btn sec" href="#/aulas">Ver certificado</a>'}
+        ${a.material ? `<a class="btn sec material" href="${esc(a.material)}" target="_blank" rel="noopener" download>Baixar o material da aula</a>` : ''}
+      </div>
+      <section class="modulo"><h2>Neste módulo</h2><ul class="lista-aulas">${doMod.map(x => linhaAula(x, a.id)).join('')}</ul></section>`;
+    $('#v-aula').dataset.id = a.id;
+    document.title = a.titulo + ' · Bar em Casa';
+    return true;
+  };
+  $('#v-aula').addEventListener('click', e => {
+    const b = e.target.closest('[data-acao="assistida"]'); if (!b) return;
+    const id = $('#v-aula').dataset.id;
+    vistas.has(id) ? vistas.delete(id) : vistas.add(id); salvaVistas();
+    telaAula(id);
+    if (vistas.has(id)) aviso(nVistas() === AULAS.length ? 'Curso concluído! Seu certificado foi liberado.' : 'Aula marcada como assistida.');
+  });
+
+  // ---------- Certificado ----------
+  $('#cert-card').addEventListener('click', e => { if (e.target.closest('[data-acao="certificado"]')) { $('#cert-nome').value = localStorage.getItem('bar-em-casa-nome') || ''; $('#cert-dialog').showModal(); } });
+  $('#cert-fechar').addEventListener('click', () => $('#cert-dialog').close());
+  $('#cert-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const nome = $('#cert-nome').value.trim(); if (nome.length < 3) return;
+    localStorage.setItem('bar-em-casa-nome', nome);
+    $('#cert-dialog').close();
+    const data = new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+    imprimeHTML(`<section class="folha certificado"><div class="moldura">
+      <img src="icones/logo.webp" alt="">
+      <p class="tipo">Certificado de conclusão</p>
+      <h1>${CURSO.nome}</h1>
+      <p class="txt">Certificamos que</p>
+      <p class="nome">${esc(nome)}</p>
+      <p class="txt">concluiu o curso ${CURSO.nome} do Bar em Casa, com ${AULAS.length} aulas sobre drinks, ervas, aromas e criação de drinks autorais.</p>
+      <div class="rodape"><div>Emitido em ${data}</div><div class="assina"><i>${CURSO.professor}</i>${CURSO.professor}<br>${CURSO.cargo}</div></div>
+    </div></section>`);
+  });
+
   // ---------- Salvar na tela inicial (Android/Chrome) ----------
   let pedido;
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; $('#instalar').hidden = false; });
@@ -417,16 +593,19 @@ dialog .contato-btns{margin-top:0}
   let tAviso;
   const aviso = t => { const a = $('#aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('on'), 2400); };
 
-  // ---------- Telas (#/inicio, #/receitas, #/receita/<id>, #/contato) ----------
+  // ---------- Telas (#/inicio, #/receitas, #/receita/<id>, #/aulas, #/aula/<id>, #/contato) ----------
   const rota = () => {
     const [, tela = 'inicio', id] = location.hash.split('/');
-    let v = ['inicio', 'receitas', 'contato'].includes(tela) ? tela : 'inicio';
+    let v = ['inicio', 'receitas', 'aulas', 'contato'].includes(tela) ? tela : 'inicio';
     if (tela === 'receita' && receita(id)) v = 'receita';
+    else if (tela === 'aula' && telaAula(id)) v = 'aula';
     else document.title = 'Bar em Casa · Área de membros';
     if (v === 'inicio') { $('#comece').innerHTML = COMECE.map(i => cartao(R.find(r => r.id === i))).join(''); progresso(); }
     if (v === 'receitas') lista();
+    if (v === 'aulas') telaAulas();
+    if (v !== 'aula') $('#v-aula').innerHTML = ''; // para o vídeo ao sair da aula
     document.querySelectorAll('.view').forEach(s => s.hidden = s.id !== 'v-' + v);
-    const aba = v === 'receita' ? 'receitas' : v;
+    const aba = v === 'receita' ? 'receitas' : v === 'aula' ? 'aulas' : v;
     document.querySelectorAll('.abas a').forEach(a => a.dataset.aba === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     scrollTo(0, 0);
     const h = document.querySelector('#v-' + v + ' h1'); if (h && rota.foi) h.focus({ preventScroll: true });
