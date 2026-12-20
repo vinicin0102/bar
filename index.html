@@ -82,6 +82,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 
 
 
+
+/* BIOGRAFIA DO EXPERT (segunda dobra) */
+.bio{background:#0a1a33;color:#fbefe6}
+.bio figure{margin:0}
+.bio img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 24px 50px rgba(0,0,0,.35);background:#0a1a33}
+.bio-text{display:none}
+@media(max-width:700px){
+  .bio-text{display:block;margin-top:18px}
+  .bio-text h2{color:#fff;font-size:30px}
+  .bio-text .cargo{color:#ff8a3d;font-weight:800;margin-bottom:8px}
+  .bio-text p{color:#d9e2ef}
+  .bio-text li{padding:6px 0 6px 26px;position:relative;color:#fbefe6}
+  .bio-text li::before{content:"✓";position:absolute;left:0;color:#d4ec4f;font-weight:800}
+}
+
 /* POR QUE */
 .why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 .why .big{font-family:Shrikhand,Georgia,serif;font-size:clamp(26px,3.2vw,36px);line-height:1.2;margin:0;color:var(--ink)}
@@ -252,6 +267,25 @@ footer b{color:#fff}
     </figure>
   </div>
 </header>
+
+<section class="bio band" aria-label="Conheça seu professor, Vinicius Gonzales">
+  <div class="wrap">
+    <figure>
+      <img id="bio-img" alt="Conheça seu professor: Vinicius Gonzales, mixólogo e bartender há mais de 20 anos, criador do Bar em Casa, atrás do balcão de um bar preparando um drink" width="1440" height="810" loading="lazy" decoding="async">
+    </figure>
+    <div class="bio-text">
+      <h2>Vinicius Gonzales</h2>
+      <p class="cargo">Mixólogo e bartender há mais de 20 anos</p>
+      <p>Formado em mixologia, Vinicius transformou mais de duas décadas de experiência atrás do balcão em um método simples e prático para você preparar drinks profissionais em casa, mesmo começando do absoluto zero.</p>
+      <ul>
+        <li>Criador do Bar em Casa</li>
+        <li>150 receitas de drinks passo a passo</li>
+        <li>Mais de 50 videoaulas de mixologia</li>
+        <li>Certificado de conclusão</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <section class="why band">
   <div class="wrap">
@@ -595,5 +629,6 @@ footer b{color:#fff}
   onScroll();
 }
 </script>
+<script src="img/biografia-vinicius.js" defer></script>
 </body>
 </html>
