@@ -1,6 +1,6 @@
 // Aulas do curso (aba Aulas da área de membros).
 // Em cada aula, cole em "video" o link do vídeo: YouTube (pode ser "não listado"), Vimeo, ou o link de incorporação
-// (embed) do Panda Video ou de outra plataforma. Aula sem link aparece como "Em breve".
+// (embed) do Panda Video ou de outra plataforma. Aula sem link aparece como "Liberado após a compra".
 // "material" é opcional: link de um PDF ou arquivo para baixar junto com a aula.
 // "id" identifica a aula no progresso do aluno: depois de publicar, não troque o id (o título pode trocar à vontade).
 // Os títulos abaixo são um roteiro inicial: troque pelos das suas aulas e inclua quantas quiser.
