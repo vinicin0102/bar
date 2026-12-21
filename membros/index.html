@@ -132,7 +132,7 @@ dialog::backdrop{background:rgba(29,9,20,.7)}
 dialog p{color:var(--soft);margin:8px 0 16px}
 dialog .contato-btns{margin-top:0}
 .fechar{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);font-size:20px;cursor:pointer}
-.aviso{position:fixed;left:50%;bottom:calc(var(--nav-h) + 26px);transform:translateX(-50%);background:var(--bitter);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.aviso{position:fixed;left:50%;bottom:calc(var(--nav-h) + 104px);transform:translateX(-50%);background:var(--bitter);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
 .aviso.on{opacity:1}
 
 
@@ -169,8 +169,13 @@ dialog .contato-btns{margin-top:0}
 .aula-info{margin-top:16px}
 .aula-info .mod{color:var(--spritz2);font-weight:800;font-size:14px}
 .aula-info h1{font-size:clamp(24px,5.6vw,32px);margin-top:4px}
-.aula-acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.aula-acoes .material{grid-column:1/-1}
+.aula-acoes{position:sticky;bottom:calc(var(--nav-h) + 20px + env(safe-area-inset-bottom));z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px -8px 0;padding:8px;border-radius:20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.aula-acoes .btn{min-height:54px;font-size:16px;line-height:1.2;text-align:center}
+.btn.prox{background:var(--spritz);color:#fff;box-shadow:0 3px 0 var(--spritz2)}
+.bloqueado{min-height:calc(100dvh - var(--nav-h) - 150px);display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:32px 24px;border-radius:24px;background:var(--bitter);color:#fff}
+.bloqueado svg{width:56px;height:56px;color:var(--lima)}
+.bloqueado h1{color:#fff;font-size:clamp(28px,7vw,36px);outline:none}
+.aula-info + .material{margin-top:14px;width:100%}
 .cert-form label{display:block;font-weight:700;margin-bottom:6px}
 .cert-form input{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;font:inherit;margin-bottom:14px}
 .cert-form .btn{width:100%}
@@ -246,7 +251,7 @@ dialog .contato-btns{margin-top:0}
         <li><div><h3>Escolha um drink</h3><p>Na aba Receitas, busque pelo nome ou filtre por tipo: clássicos, brasileiros, tropicais, sem álcool…</p></div></li>
         <li><div><h3>Imprima ou abra no celular</h3><p>Toda receita tem os dois botões. Imprima as suas favoritas e deixe perto do bar, ou mande para o celular e apoie na bancada.</p></div></li>
         <li><div><h3>Marque “Já fiz”</h3><p>Depois de preparar, marque a receita. Seu progresso aparece aqui no início.</p></div></li>
-        <li><div><h3>Assista às aulas</h3><p>No plano Formação Completa, a aba Aulas tem o curso. Assista na ordem e marque cada aula como assistida: no final, o seu certificado é liberado.</p></div></li>
+        <li><div><h3>Assista às aulas</h3><p>No plano Formação Completa, a aba Aulas tem o curso. Assista na ordem e marque cada aula como concluída: no final, o seu certificado é liberado.</p></div></li>
         <li><div><h3>Ficou com dúvida? Chame no Contato</h3><p>Mande o nome do drink e uma foto de como ficou. A resposta vem direto do Vinicius.</p></div></li>
       </ol>
     </div>
@@ -283,7 +288,7 @@ dialog .contato-btns{margin-top:0}
     <div class="curso">
       <p class="eyebrow">Plano Formação Completa</p>
       <h1 id="t-aulas" tabindex="-1">Suas aulas</h1>
-      <p>Assista na ordem, no seu ritmo. Ao terminar cada aula, marque como assistida: quando todas estiverem marcadas, o seu certificado é liberado.</p>
+      <p>Assista na ordem, no seu ritmo. Ao terminar cada aula, marque como concluída: quando todas estiverem marcadas, o seu certificado é liberado.</p>
       <p class="contagem" id="aulas-contagem" aria-live="polite"></p>
       <div class="barra"><i id="aulas-barra"></i></div>
       <a class="btn continuar" id="aulas-continuar" href="#/aulas">Começar a primeira aula</a>
@@ -294,6 +299,14 @@ dialog .contato-btns{margin-top:0}
 
   <!-- UMA AULA -->
   <section class="view" id="v-aula" aria-labelledby="t-aula" hidden></section>
+
+  <!-- AULAS NA PRÉVIA DA PÁGINA DE VENDAS (?demo): nada de aula, só o aviso -->
+  <section class="view" id="v-bloqueado" aria-labelledby="t-bloq" hidden>
+    <div class="bloqueado">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <h1 id="t-bloq" tabindex="-1">Liberado após pagamento</h1>
+    </div>
+  </section>
 
   <!-- CONTATO -->
   <section class="view" id="v-contato" aria-labelledby="t-contato" hidden>
@@ -364,7 +377,8 @@ dialog .contato-btns{margin-top:0}
   const CONTATO = { whatsapp: '', email: '' };
 
   // ?demo = prévia dentro da página de vendas: sem contador nem progresso
-  if (new URLSearchParams(location.search).has('demo')) document.documentElement.classList.add('demo');
+  const DEMO = new URLSearchParams(location.search).has('demo');
+  if (DEMO) document.documentElement.classList.add('demo');
   const R = BAR.RECEITAS, COPOS = BAR.COPOS;
   const IMG = id => `../img/drinks/${id}.webp`, CARD = id => `../img/cards/${id}.webp`;
   const COMECE = ['caipirinha', 'aperol', 'negroni', 'mojito'];
@@ -595,7 +609,7 @@ dialog .contato-btns{margin-top:0}
   const IC_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
   const linhaAula = (a, atual) => `<li><a href="#/aula/${a.id}" class="${vistas.has(a.id) ? 'ok' : ''}" ${a.id === atual ? 'aria-current="page"' : ''}>
       <span class="ic">${vistas.has(a.id) ? IC_OK : IC_PLAY}</span>
-      <span class="t">${a.titulo}<span class="sr">${vistas.has(a.id) ? ' (assistida)' : ''}</span></span>
+      <span class="t">${a.titulo}<span class="sr">${vistas.has(a.id) ? ' (concluída)' : ''}</span></span>
       <small>${a.video ? a.duracao || '' : 'Liberado após a compra'}</small></a></li>`;
 
   const certCard = () => {
@@ -608,7 +622,7 @@ dialog .contato-btns{margin-top:0}
   };
   const telaAulas = () => {
     const n = nVistas(), prox = AULAS.find(a => !vistas.has(a.id));
-    $('#aulas-contagem').innerHTML = `<b>${n}</b> de ${AULAS.length} aulas assistidas`;
+    $('#aulas-contagem').innerHTML = `<b>${n}</b> de ${AULAS.length} aulas concluídas`;
     $('#aulas-barra').style.width = (100 * n / AULAS.length) + '%';
     const c = $('#aulas-continuar');
     c.hidden = !prox;
@@ -629,22 +643,30 @@ dialog .contato-btns{margin-top:0}
         ? `<iframe src="${esc(src)}" title="Vídeo: ${esc(a.titulo)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`
         : '<div class="em-breve"><div><span>Liberado após a compra</span></div></div>'}</div>
       <div class="aula-info"><p class="mod">${a.modulo} · Aula ${a.ai + 1} de ${doMod.length}</p><h1 id="t-aula" tabindex="-1">${a.titulo}</h1></div>
+      ${a.material ? `<a class="btn sec material" href="${esc(a.material)}" target="_blank" rel="noopener" download>Baixar o material da aula</a>` : ''}
+      <section class="modulo"><h2>Neste módulo</h2><ul class="lista-aulas">${doMod.map(x => linhaAula(x, a.id)).join('')}</ul></section>
       <div class="aula-acoes">
-        <button type="button" class="btn ${vistas.has(a.id) ? '' : 'sec'}" data-acao="assistida" aria-pressed="${vistas.has(a.id)}">${vistas.has(a.id) ? '✓ Assistida' : 'Marcar como assistida'}</button>
-        ${prox ? `<a class="btn sec" href="#/aula/${prox.id}">Próxima aula →</a>` : '<a class="btn sec" href="#/aulas">Ver certificado</a>'}
-        ${a.material ? `<a class="btn sec material" href="${esc(a.material)}" target="_blank" rel="noopener" download>Baixar o material da aula</a>` : ''}
-      </div>
-      <section class="modulo"><h2>Neste módulo</h2><ul class="lista-aulas">${doMod.map(x => linhaAula(x, a.id)).join('')}</ul></section>`;
+        <button type="button" class="btn" data-acao="assistida"></button>
+        ${prox ? `<a class="btn prox" href="#/aula/${prox.id}">Próxima aula →</a>` : '<a class="btn prox" href="#/aulas">Ver certificado →</a>'}
+      </div>`;
     $('#v-aula').dataset.id = a.id;
+    botaoConcluida(a.id);
     document.title = a.titulo + ' · Bar em Casa';
     return true;
+  };
+  // só troca o botão e a lista, sem recarregar o vídeo
+  const botaoConcluida = id => {
+    const b = $('#v-aula [data-acao="assistida"]'), ok = vistas.has(id);
+    b.setAttribute('aria-pressed', ok); b.textContent = ok ? '✓ Aula concluída' : 'Marcar como concluída';
+    const l = $('#v-aula .lista-aulas a[aria-current="page"]');
+    if (l) { l.classList.toggle('ok', ok); l.querySelector('.sr').textContent = ok ? ' (concluída)' : ''; }
   };
   $('#v-aula').addEventListener('click', e => {
     const b = e.target.closest('[data-acao="assistida"]'); if (!b) return;
     const id = $('#v-aula').dataset.id;
     vistas.has(id) ? vistas.delete(id) : vistas.add(id); salvaVistas();
-    telaAula(id);
-    if (vistas.has(id)) aviso(nVistas() === AULAS.length ? 'Curso concluído! Seu certificado foi liberado.' : 'Aula marcada como assistida.');
+    botaoConcluida(id);
+    if (vistas.has(id)) aviso(nVistas() === AULAS.length ? 'Curso concluído! Seu certificado foi liberado.' : 'Aula concluída!');
   });
 
   // ---------- Certificado ----------
@@ -680,7 +702,8 @@ dialog .contato-btns{margin-top:0}
   const rota = () => {
     const [, tela = 'inicio', id] = location.hash.split('/');
     let v = ['inicio', 'receitas', 'aulas', 'contato'].includes(tela) ? tela : 'inicio';
-    if (tela === 'receita' && receita(id)) v = 'receita';
+    if (DEMO && (tela === 'aulas' || tela === 'aula')) v = 'bloqueado'; // prévia na página de vendas não mostra as aulas
+    else if (tela === 'receita' && receita(id)) v = 'receita';
     else if (tela === 'aula' && telaAula(id)) v = 'aula';
     else document.title = 'Bar em Casa · Área de membros';
     if (v === 'inicio') { $('#comece').innerHTML = COMECE.map(i => cartao(R.find(r => r.id === i))).join(''); progresso(); }
@@ -688,7 +711,7 @@ dialog .contato-btns{margin-top:0}
     if (v === 'aulas') telaAulas();
     if (v !== 'aula') $('#v-aula').innerHTML = ''; // para o vídeo ao sair da aula
     document.querySelectorAll('.view').forEach(s => s.hidden = s.id !== 'v-' + v);
-    const aba = v === 'receita' ? 'receitas' : v === 'aula' ? 'aulas' : v;
+    const aba = v === 'receita' ? 'receitas' : v === 'aula' || v === 'bloqueado' ? 'aulas' : v;
     document.querySelectorAll('.abas a').forEach(a => a.dataset.aba === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     scrollTo(0, 0);
     const h = document.querySelector('#v-' + v + ' h1'); if (h && rota.foi) h.focus({ preventScroll: true });
