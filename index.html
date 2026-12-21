@@ -665,14 +665,16 @@ footer b{color:#fff}
     trackCustom('AmpliouImpresso', { foto: b.dataset.src.split('/').pop() });
   }));
   // VSL da primeira dobra: toca sozinha sem som (o navegador só permite autoplay mudo), em loop, com legenda;
-  // o primeiro toque no vídeo recomeça do início com som e mostra os controles
+  // sem botões em nenhum momento: o primeiro toque recomeça do início com som; os seguintes pausam e retomam
   const vsl = document.getElementById('vsl');
   vsl.play().catch(() => {});
   vsl.addEventListener('click', () => {
-    if (!vsl.muted) return;
-    vsl.loop = false; vsl.muted = false; vsl.currentTime = 0; vsl.controls = true;
-    vsl.play().catch(() => {});
-    trackCustom('VSLComSom');
+    if (vsl.muted) {
+      vsl.loop = false; vsl.muted = false; vsl.currentTime = 0;
+      vsl.play().catch(() => {});
+      trackCustom('VSLComSom');
+    } else if (vsl.paused) vsl.play().catch(() => {});
+    else vsl.pause();
   });
   const vslMarcos = { 25: 'VSL25', 50: 'VSL50', 75: 'VSL75', 95: 'VSLFim' }, vslFoi = new Set();
   vsl.addEventListener('timeupdate', () => {
