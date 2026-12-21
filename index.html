@@ -164,8 +164,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .prova h2{color:#fff;text-shadow:0 3px 0 var(--spritz2)}
 .prova .lead{color:#fff3ea}
 .prova .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
-.mockup{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;border-radius:20px;box-shadow:0 24px 50px rgba(80,20,0,.35);transform:rotate(1.5deg)}
 .vitrine{margin:0;max-width:480px;justify-self:center;width:100%}
+.vsl{position:relative;width:min(100%,340px);aspect-ratio:9/16;margin:0 auto;border-radius:22px;overflow:hidden;background:var(--bitter);box-shadow:0 24px 50px rgba(80,20,0,.35),0 0 0 5px #fffaf5}
+.vsl video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.vsl + .fotos{margin-top:18px}
 .fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:-34px;padding:0 6px;position:relative}
 .foto{padding:5px;border:0;background:#fffaf5;border-radius:10px;box-shadow:0 12px 24px rgba(80,20,0,.35);cursor:zoom-in;transition:transform .2s}
 .foto:nth-child(1){transform:rotate(-4deg)}.foto:nth-child(2){transform:rotate(2deg) translateY(6px)}.foto:nth-child(3){transform:rotate(-1.5deg)}
@@ -300,7 +302,9 @@ footer b{color:#fff}
     </div>
 
     <figure class="vitrine">
-      <img class="mockup" src="img/mockup.webp" alt="Receitas do Bar em Casa no papel, no tablet e no celular: caipirinha, Aperol Spritz, mojito e Negroni com foto e passo a passo" width="928" height="1152" fetchpriority="high">
+      <div class="vsl">
+        <video id="vsl" src="video/vsl.mp4" poster="video/vsl-capa.webp" width="720" height="1280" autoplay muted playsinline loop preload="auto" aria-label="Vídeo: Vinicius Gonzales apresenta o Bar em Casa. Toque no vídeo para ouvir"></video>
+      </div>
       <div class="fotos">
         <button type="button" class="foto" data-src="img/impressos/livro.webp"><img src="img/impressos/livro.webp" alt="O guia impresso como livro, em pé e aberto nas receitas de caipirinha e Aperol Spritz" width="928" height="1152" loading="lazy"></button>
         <button type="button" class="foto" data-src="img/impressos/cards.webp"><img src="img/impressos/cards.webp" alt="Receitas impressas em folhas avulsas no balcão, ao lado da coqueteleira e de uma caipirinha" width="928" height="1152" loading="lazy"></button>
@@ -660,6 +664,22 @@ footer b{color:#fff}
     if (zoom.showModal) zoom.showModal();
     trackCustom('AmpliouImpresso', { foto: b.dataset.src.split('/').pop() });
   }));
+  // VSL da primeira dobra: toca sozinha sem som (o navegador só permite autoplay mudo), em loop, com legenda;
+  // o primeiro toque no vídeo recomeça do início com som e mostra os controles
+  const vsl = document.getElementById('vsl');
+  vsl.play().catch(() => {});
+  vsl.addEventListener('click', () => {
+    if (!vsl.muted) return;
+    vsl.loop = false; vsl.muted = false; vsl.currentTime = 0; vsl.controls = true;
+    vsl.play().catch(() => {});
+    trackCustom('VSLComSom');
+  });
+  const vslMarcos = { 25: 'VSL25', 50: 'VSL50', 75: 'VSL75', 95: 'VSLFim' }, vslFoi = new Set();
+  vsl.addEventListener('timeupdate', () => {
+    if (vsl.muted || !vsl.duration) return;
+    const p = vsl.currentTime / vsl.duration * 100;
+    for (const m in vslMarcos) if (p >= m && !vslFoi.has(m)) { vslFoi.add(m); trackCustom(vslMarcos[m]); }
+  });
   // Como funciona: cada passo troca a tela do celular
   const passos = document.querySelector('.como-passos'), telApp = document.getElementById('tel-app');
   passos.addEventListener('click', e => {
