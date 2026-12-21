@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cardápio Profissional de Drinks · Bar em Casa</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ff6b35">
+<link rel="icon" href="/membros/icones/icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Great+Vibes&family=Playfair+Display:wght@600;800&family=Figtree:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/membros/bonus/bonus.css">
+<style>
+.estilos{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.estilos button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--gelo);font-weight:700;cursor:pointer}
+.estilos button[aria-pressed=true]{background:var(--bitter);color:#fff;border-color:var(--bitter)}
+.editor{display:grid;gap:10px}
+.linha{display:grid;grid-template-columns:1fr 110px 44px;gap:8px;align-items:start}
+.linha textarea{grid-column:1/3;width:100%;min-height:54px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--gelo);font:15px/1.4 Figtree,sans-serif;resize:vertical}
+.linha .tirar{width:44px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--gelo);cursor:pointer;font-size:20px}
+.linha + .linha{border-top:1px dashed var(--line);padding-top:10px}
+.prontos{display:flex;flex-wrap:wrap;gap:8px}
+.prontos button{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--tint);cursor:pointer;font-size:15px}
+
+/* o cardápio em si */
+.menu{margin-top:18px;aspect-ratio:210/297;width:100%;max-width:520px;margin-inline:auto;padding:9% 9%;border-radius:8px;box-shadow:0 10px 30px rgba(43,15,31,.18);display:flex;flex-direction:column;overflow:hidden;font-size:clamp(11px,2.6vw,15px)}
+.menu h4{margin:0;text-align:center;line-height:1}
+.menu .sub{text-align:center;margin:.6em 0 1.6em}
+.menu ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.1em;flex:1}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:.1em 1em}
+.menu li b{font-size:1.15em}
+.menu li i{font-style:normal;grid-column:1/2;opacity:.8;font-size:.92em;line-height:1.35}
+.menu li span{font-weight:700;align-self:start}
+.menu .pe{text-align:center;font-size:.8em;opacity:.7;margin-top:1em}
+
+.menu.classico{background:#fffaf2;color:#2b0f1f;font-family:Figtree,sans-serif;border:10px double #c9a46a}
+.menu.classico h4{font-family:"Playfair Display",serif;font-weight:800;font-size:2.6em;letter-spacing:.04em}
+.menu.classico .sub{font-family:"Great Vibes",cursive;font-size:1.7em;color:#b0532a}
+.menu.classico li b{font-family:"Playfair Display",serif}
+
+.menu.festa{background:#ff6b35;color:#fff;font-family:Figtree,sans-serif}
+.menu.festa h4{font-family:Shrikhand,serif;font-weight:400;font-size:2.8em;color:#d4ec4f}
+.menu.festa .sub{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.95em}
+.menu.festa li{background:rgba(43,15,31,.18);border-radius:12px;padding:.7em .9em}
+.menu.festa li span{color:#d4ec4f}
+
+.menu.lousa{background:#26302b;color:#f3efe6;font-family:Figtree,sans-serif;border:12px solid #7a5232}
+.menu.lousa h4{font-family:"Great Vibes",cursive;font-size:3.4em;font-weight:400}
+.menu.lousa .sub{letter-spacing:.2em;text-transform:uppercase;font-size:.8em;opacity:.8}
+.menu.lousa li{border-bottom:1px dashed rgba(243,239,230,.35);padding-bottom:.6em}
+
+@media print{
+  @page{size:A4;margin:0}
+  body > header, main > *:not(#area-menu){display:none!important}
+  main{padding:0;max-width:none}
+  #area-menu > *:not(.menu){display:none!important}
+  .menu{max-width:none;width:210mm;height:297mm;aspect-ratio:auto;border-radius:0;box-shadow:none;font-size:15pt;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a href="/membros/"><img src="/membros/icones/logo.webp" alt="" width="252" height="172">Voltar para a área de membros</a>
+</header>
+<main>
+  <section class="capa">
+    <figure><img src="/img/bonus/cardapio.webp" alt="Capa do guia Cardápio Profissional de Drinks" width="700" height="700"></figure>
+    <div>
+      <span class="selo">Bônus</span>
+      <h1>Cardápio Profissional de Drinks</h1>
+      <p>Monte aqui o cardápio da sua festa ou do seu serviço de drinks: escolha o modelo, edite os textos, coloque preço se quiser e imprima em A4 ou salve em PDF para mandar no WhatsApp.</p>
+      <div class="acoes">
+        <a class="btn" href="#area-menu">Montar meu cardápio</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="area-menu">
+    <h2>Seu cardápio</h2>
+    <p>Tudo que você digitar fica salvo neste aparelho.</p>
+    <div class="estilos" role="group" aria-label="Modelo do cardápio">
+      <button type="button" data-estilo="classico">Clássico</button>
+      <button type="button" data-estilo="festa">Festa</button>
+      <button type="button" data-estilo="lousa">Lousa</button>
+    </div>
+    <div class="cartao editor">
+      <div class="campos">
+        <div><label for="titulo">Título</label><input id="titulo" type="text" maxlength="30"></div>
+        <div><label for="sub">Subtítulo</label><input id="sub" type="text" maxlength="50"></div>
+      </div>
+      <div id="linhas"></div>
+      <button type="button" class="btn sec" id="mais">+ Adicionar drink</button>
+      <div>
+        <p style="margin:6px 0 8px"><b>Textos prontos:</b> toque para colocar no cardápio.</p>
+        <div class="prontos" id="prontos"></div>
+      </div>
+    </div>
+    <div id="menu" class="menu classico" aria-label="Prévia do cardápio"></div>
+    <div class="acoes" style="justify-content:center">
+      <button class="btn" type="button" onclick="print()">Imprimir ou salvar PDF</button>
+      <button class="btn sec" type="button" id="limpar">Começar do zero</button>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <h2>Quanto cobrar por drink</h2>
+    <p>Para quem quer começar a atender festas e eventos.</p>
+    <ol class="passos">
+      <li><b>Some o custo de uma dose:</b> destilado (50 ml), fruta, açúcar, gelo e copo. Uma caipirinha de cachaça boa fica em torno de R$ 3 a R$ 4.</li>
+      <li><b>Multiplique por 3 a 4:</b> é a margem que cobre perdas, transporte e o seu tempo. Custo de R$ 3,50 vira R$ 12 a R$ 14 o drink.</li>
+      <li><b>Para eventos, cobre por pessoa:</b> estime 4 drinks por convidado em 4 horas e dê um preço fechado. O cliente prefere saber o total.</li>
+      <li><b>Deixe o mínimo claro:</b> por exemplo, a partir de 30 convidados ou de R$ 600. Abaixo disso o deslocamento não compensa.</li>
+    </ol>
+    <div class="dica"><strong>O cardápio vende sozinho:</strong> nome bonito e uma linha de descrição fazem o drink de R$ 14 parecer barato. “Caipirinha” vende menos que “Caipirinha de limão-cravo com rapadura”.</div>
+  </section>
+
+  <section class="bloco">
+    <h2>Como montar um bom cardápio</h2>
+    <div class="grade duas">
+      <div class="cartao"><h3>Entre 5 e 8 drinks</h3><p>Mais que isso trava a fila e aumenta o que você precisa comprar.</p></div>
+      <div class="cartao"><h3>Tenha um sem álcool</h3><p>Sempre. Motoristas, gestantes e quem não bebe também querem um copo bonito.</p></div>
+      <div class="cartao"><h3>Varie a base</h3><p>Um de cachaça, um de gin, um de vinho, um de vodca. Cada convidado acha o seu.</p></div>
+      <div class="cartao"><h3>Descreva o sabor</h3><p>Use palavras de sabor: cítrico, refrescante, adocicado, amargo. Ajuda quem não conhece o drink.</p></div>
+    </div>
+  </section>
+
+  <p class="rodape">Bar em Casa · bônus Cardápio Profissional de Drinks<br>Beba com moderação. Venda proibida para menores de 18 anos.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const CHAVE = 'bar-em-casa-cardapio';
+const PRONTOS = [
+  ['Caipirinha Clássica', 'Cachaça, limão tahiti e açúcar. Cítrica e refrescante.'],
+  ['Caipi de Morango', 'Vodca, morangos frescos e limão. Doce na medida.'],
+  ['Gin Tônica', 'Gin, água tônica, limão-siciliano e alecrim.'],
+  ['Mojito', 'Rum branco, hortelã fresca, limão e água com gás.'],
+  ['Aperol Spritz', 'Aperol, espumante e água com gás. Amargo e leve.'],
+  ['Sangria da Casa', 'Vinho tinto, frutas da estação e um toque de laranja.'],
+  ['Clericot', 'Vinho branco gelado com abacaxi, maçã e morango.'],
+  ['Moscow Mule', 'Vodca, limão e espuma de gengibre na caneca de cobre.'],
+  ['Margarita', 'Tequila, licor de laranja e limão, com borda de sal.'],
+  ['Batida de Maracujá', 'Cachaça, maracujá e leite condensado. Cremosa.'],
+  ['Pink Lemonade', 'Sem álcool: limão, frutas vermelhas e água com gás.'],
+  ['Soda Italiana', 'Sem álcool: xarope de frutas, água com gás e gelo.']
+];
+const PADRAO = { estilo: 'classico', titulo: 'Drinks', sub: 'Carta da casa', itens: [
+  { nome: 'Caipirinha Clássica', desc: 'Cachaça, limão tahiti e açúcar. Cítrica e refrescante.', preco: '' },
+  { nome: 'Gin Tônica', desc: 'Gin, água tônica, limão-siciliano e alecrim.', preco: '' },
+  { nome: 'Sangria da Casa', desc: 'Vinho tinto, frutas da estação e um toque de laranja.', preco: '' },
+  { nome: 'Mojito', desc: 'Rum branco, hortelã fresca, limão e água com gás.', preco: '' },
+  { nome: 'Pink Lemonade', desc: 'Sem álcool: limão, frutas vermelhas e água com gás.', preco: '' }
+] };
+let c;
+try { c = JSON.parse(localStorage.getItem(CHAVE)) || structuredClone(PADRAO); } catch { c = structuredClone(PADRAO); }
+const esc = t => String(t).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+function salva() { try { localStorage.setItem(CHAVE, JSON.stringify(c)); } catch {} }
+function desenhaMenu() {
+  const m = $('#menu');
+  m.className = 'menu ' + c.estilo;
+  m.innerHTML = `<h4>${esc(c.titulo)}</h4><p class="sub">${esc(c.sub)}</p><ul>${c.itens.filter(i => i.nome.trim()).map(i => `<li><b>${esc(i.nome)}</b>${i.preco.trim() ? `<span>${esc(i.preco)}</span>` : '<span></span>'}<i>${esc(i.desc)}</i></li>`).join('')}</ul><p class="pe">Beba com moderação</p>`;
+  document.querySelectorAll('[data-estilo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.estilo === c.estilo));
+}
+function desenhaLinhas() {
+  $('#linhas').innerHTML = c.itens.map((i, n) => `<div class="linha" data-n="${n}">
+    <input type="text" aria-label="Nome do drink ${n + 1}" data-campo="nome" value="${esc(i.nome)}" placeholder="Nome do drink">
+    <input type="text" aria-label="Preço do drink ${n + 1}" data-campo="preco" value="${esc(i.preco)}" placeholder="R$ (opcional)">
+    <button type="button" class="tirar" aria-label="Tirar ${esc(i.nome || 'este drink')}">×</button>
+    <textarea aria-label="Descrição do drink ${n + 1}" data-campo="desc" placeholder="Descrição curta">${esc(i.desc)}</textarea>
+  </div>`).join('');
+}
+function tudo() { desenhaLinhas(); desenhaMenu(); salva(); }
+$('#titulo').value = c.titulo; $('#sub').value = c.sub;
+$('#titulo').addEventListener('input', e => { c.titulo = e.target.value; desenhaMenu(); salva(); });
+$('#sub').addEventListener('input', e => { c.sub = e.target.value; desenhaMenu(); salva(); });
+$('#linhas').addEventListener('input', e => {
+  const l = e.target.closest('.linha'); if (!l) return;
+  c.itens[+l.dataset.n][e.target.dataset.campo] = e.target.value; desenhaMenu(); salva();
+});
+$('#linhas').addEventListener('click', e => {
+  if (!e.target.classList.contains('tirar')) return;
+  c.itens.splice(+e.target.closest('.linha').dataset.n, 1); tudo();
+});
+$('#mais').addEventListener('click', () => { c.itens.push({ nome: '', desc: '', preco: '' }); tudo(); $('#linhas .linha:last-child input').focus(); });
+$('#prontos').innerHTML = PRONTOS.map(([n], i) => `<button type="button" data-i="${i}">${n}</button>`).join('');
+$('#prontos').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const [nome, desc] = PRONTOS[+b.dataset.i]; c.itens.push({ nome, desc, preco: '' }); tudo();
+});
+document.querySelector('.estilos').addEventListener('click', e => {
+  const b = e.target.closest('[data-estilo]'); if (!b) return; c.estilo = b.dataset.estilo; desenhaMenu(); salva();
+});
+$('#limpar').addEventListener('click', () => { c = structuredClone(PADRAO); $('#titulo').value = c.titulo; $('#sub').value = c.sub; tudo(); });
+tudo();
+</script>
+</body>
+</html>

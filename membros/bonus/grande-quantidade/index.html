@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Drinks em Grande Quantidade · Bar em Casa</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ff6b35">
+<link rel="icon" href="/membros/icones/icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/membros/bonus/bonus.css">
+</head>
+<body>
+<header class="topo">
+  <a href="/membros/"><img src="/membros/icones/logo.webp" alt="" width="252" height="172">Voltar para a área de membros</a>
+</header>
+<main>
+  <section class="capa">
+    <figure><img src="/img/bonus/grande-quantidade.webp" alt="Capa do guia Drinks em Grande Quantidade" width="700" height="700"></figure>
+    <div>
+      <span class="selo">Bônus</span>
+      <h1>Drinks em Grande Quantidade</h1>
+      <p>Tudo para servir drinks numa festa sem ficar preso no balcão: quanto comprar, receitas em jarra já calculadas para o número de convidados e como deixar tudo pronto antes de a festa começar.</p>
+      <div class="acoes">
+        <a class="btn" href="#calculadora">Calcular minha festa</a>
+        <button class="btn sec" type="button" onclick="print()">Imprimir ou salvar PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="calculadora">
+    <h2>1. Quanto comprar</h2>
+    <p>Preencha e veja na hora a lista de compras. A conta usa 2 drinks na primeira hora e 1 por hora depois, para cada pessoa que bebe.</p>
+    <div class="cartao">
+      <div class="campos">
+        <div><label for="pessoas">Pessoas que vão beber</label><input id="pessoas" type="number" min="1" value="20" inputmode="numeric"></div>
+        <div><label for="horas">Horas de festa</label><input id="horas" type="number" min="1" value="4" inputmode="numeric"></div>
+      </div>
+      <div class="resultado" aria-live="polite">
+        <div><b id="r-drinks">0</b><span>drinks no total</span></div>
+        <div><b id="r-litros">0</b><span>litros de destilado (50 ml por drink)</span></div>
+        <div><b id="r-gelo">0</b><span>kg de gelo</span></div>
+        <div><b id="r-limao">0</b><span>limões, se o drink levar limão</span></div>
+        <div><b id="r-copos">0</b><span>copos descartáveis ou laváveis</span></div>
+      </div>
+    </div>
+    <div class="dica"><strong>Gelo nunca é demais:</strong> a conta já usa 1 kg por pessoa, porque metade vai para gelar bebida e não para o copo. Em dia quente, some 30%.</div>
+  </section>
+
+  <section class="bloco">
+    <h2>2. Receitas em jarra</h2>
+    <p>Escolha o drink e quantas doses quer. As quantidades mudam sozinhas.</p>
+    <div class="cartao">
+      <div class="campos">
+        <div><label for="receita">Drink</label><select id="receita"></select></div>
+        <div><label for="doses">Doses</label><input id="doses" type="number" min="1" value="10" inputmode="numeric"></div>
+      </div>
+      <div class="rolagem" style="margin-top:14px">
+        <table><thead><tr><th>Ingrediente</th><th>Quantidade</th></tr></thead><tbody id="tabela-receita"></tbody></table>
+      </div>
+      <p id="preparo"></p>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <h2>3. Deixe pronto antes</h2>
+    <ol class="passos">
+      <li><b>Na véspera:</b> faça os xaropes, esprema os limões e guarde em garrafa fechada na geladeira. Suco de limão espremido dura bem até 24 horas.</li>
+      <li><b>Pela manhã:</b> corte as frutas e as guarnições e guarde em potes com tampa. Monte a sangria e o clericot já com o vinho, sem o gás.</li>
+      <li><b>2 horas antes:</b> misture destilado, xarope e suco nas jarras e leve à geladeira. Isso é o “batch”: o drink pronto, só sem gelo e sem gás.</li>
+      <li><b>Na hora de servir:</b> gelo no copo, completa com a mistura da jarra e, por último, o gás. Leva 10 segundos por copo.</li>
+    </ol>
+    <div class="dica"><strong>Nunca coloque gelo na jarra:</strong> ele derrete e deixa a última dose aguada. Gelo vai no copo; a jarra fica na geladeira ou num balde com gelo por fora.</div>
+  </section>
+
+  <section class="bloco">
+    <h2>4. Montando o bar da festa</h2>
+    <div class="grade duas">
+      <div class="cartao"><h3>Escolha 3 drinks, não 10</h3><p>Um refrescante (caipirinha ou mojito), um de vinho (sangria ou clericot) e um sem álcool. Menos opção, fila mais rápida.</p></div>
+      <div class="cartao"><h3>Ordem da mesa</h3><p>Copos → gelo → jarras → guarnições → guardanapos. A pessoa anda numa direção só e não tromba em ninguém.</p></div>
+      <div class="cartao"><h3>Cardápio à vista</h3><p>Uma plaquinha com o nome de cada jarra evita que você vire garçom. Use o bônus Cardápio Profissional se tiver.</p></div>
+      <div class="cartao"><h3>Reposição</h3><p>Tenha uma segunda leva de cada jarra pronta na geladeira. Quando a primeira chegar na metade, troque.</p></div>
+    </div>
+  </section>
+
+  <p class="rodape">Bar em Casa · bônus Drinks em Grande Quantidade<br>Beba com moderação. Venda proibida para menores de 18 anos.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+function festa() {
+  const p = Math.max(1, +$('#pessoas').value || 0), h = Math.max(1, +$('#horas').value || 0);
+  const drinks = Math.ceil(p * (2 + (h - 1)));
+  $('#r-drinks').textContent = drinks;
+  $('#r-litros').textContent = fmt(Math.ceil(drinks * 50 / 100) / 10);
+  $('#r-gelo').textContent = p;
+  $('#r-limao').textContent = Math.ceil(drinks * 0.75);
+  $('#r-copos').textContent = Math.ceil(p * 2);
+}
+// quantidade por dose
+const RECEITAS = {
+  'Caipirinha de jarra': { itens: [['Cachaça', 50, 'ml'], ['Limão tahiti', 0.75, 'un'], ['Açúcar', 12, 'g']], preparo: 'Corte os limões em gomos, retire o miolo branco e amasse com o açúcar no fundo da jarra. Junte a cachaça, mexa bem e sirva no copo com gelo.' },
+  'Sangria': { itens: [['Vinho tinto seco', 100, 'ml'], ['Suco de laranja', 30, 'ml'], ['Licor de laranja ou conhaque', 10, 'ml'], ['Açúcar', 5, 'g'], ['Frutas picadas (maçã, laranja, uva)', 40, 'g'], ['Água com gás (na hora)', 30, 'ml']], preparo: 'Misture tudo, menos a água com gás, e deixe pelo menos 2 horas na geladeira. Na hora de servir, complete com a água com gás.' },
+  'Clericot': { itens: [['Vinho branco', 100, 'ml'], ['Frutas picadas (abacaxi, morango, maçã)', 50, 'g'], ['Açúcar', 5, 'g'], ['Guaraná ou soda (na hora)', 50, 'ml']], preparo: 'Deixe as frutas no vinho com o açúcar por 1 hora na geladeira. Complete com o refrigerante só na hora de servir.' },
+  'Mojito de jarra': { itens: [['Rum branco', 50, 'ml'], ['Limão tahiti', 0.5, 'un'], ['Açúcar', 10, 'g'], ['Folhas de hortelã', 8, 'un'], ['Água com gás (na hora)', 80, 'ml']], preparo: 'Amasse de leve a hortelã com o açúcar e o limão em gomos, sem triturar as folhas. Junte o rum. No copo, gelo, a mistura e complete com água com gás.' },
+  'Gin tônica em lote': { itens: [['Gin', 50, 'ml'], ['Água tônica (na hora)', 150, 'ml'], ['Limão-siciliano em rodelas', 0.25, 'un']], preparo: 'Deixe o gin e a tônica bem gelados, separados. No copo cheio de gelo, gin primeiro, tônica devagar pela colher e a rodela de limão.' },
+  'Batida de maracujá': { itens: [['Cachaça', 40, 'ml'], ['Polpa de maracujá', 50, 'ml'], ['Leite condensado', 40, 'ml']], preparo: 'Bata tudo no liquidificador e guarde na geladeira. Sirva com gelo. Rende bem e pode ser feita na véspera.' },
+  'Ponche sem álcool': { itens: [['Suco de uva integral', 100, 'ml'], ['Suco de laranja', 50, 'ml'], ['Frutas picadas', 40, 'g'], ['Água com gás (na hora)', 50, 'ml']], preparo: 'Misture os sucos e as frutas e gele. Complete com a água com gás na hora de servir. Crianças e motoristas agradecem.' }
+};
+function qtd(v, u) {
+  if (u === 'ml') return v >= 1000 ? fmt(v / 1000) + ' L' : Math.round(v) + ' ml';
+  if (u === 'g') return v >= 1000 ? fmt(v / 1000) + ' kg' : Math.round(v) + ' g';
+  return Math.ceil(v) + (Math.ceil(v) === 1 ? ' unidade' : ' unidades');
+}
+function receita() {
+  const r = RECEITAS[$('#receita').value], n = Math.max(1, +$('#doses').value || 0);
+  $('#tabela-receita').innerHTML = r.itens.map(([nome, q, u]) => `<tr><td>${nome}</td><td class="mono">${qtd(q * n, u)}</td></tr>`).join('');
+  $('#preparo').textContent = r.preparo;
+}
+$('#receita').innerHTML = Object.keys(RECEITAS).map(n => `<option>${n}</option>`).join('');
+['#pessoas', '#horas'].forEach(s => $(s).addEventListener('input', festa));
+['#receita', '#doses'].forEach(s => $(s).addEventListener('input', receita));
+festa(); receita();
+</script>
+</body>
+</html>
