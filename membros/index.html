@@ -388,6 +388,7 @@ dialog .contato-btns{margin-top:0}
   // Cada camada é um ingrediente na proporção da dose em ml, com gelo, guarnição e borda de sal ou açúcar.
   const FOTOS = new Set(BAR.FOTOS || R.map(r => r.id));
   const temFoto = r => FOTOS.has(r.id);
+  const CARDS = new Set(BAR.CARDS), temCard = r => CARDS.has(r.id);
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mistura = (a, b, t) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
   const TINTA = '#2b0f1f';
@@ -520,7 +521,7 @@ dialog .contato-btns{margin-top:0}
       </div>
       <div class="bloco"><h2>Você vai precisar</h2><ul class="ing">${r.ing.map(x => `<li><span>${x.n}</span><span class="mono">${x.qtd}</span></li>`).join('')}</ul></div>
       <div class="bloco"><h2>Passo a passo</h2><ol class="modo">${r.passos.map(p => `<li><span>${p}</span></li>`).join('')}</ol></div>
-      ${temFoto(r) ? `<div class="bloco"><h2>Card da receita</h2>
+      ${temCard(r) ? `<div class="bloco"><h2>Card da receita</h2>
         <img class="card-r" src="${CARD(r.id)}" alt="Card ilustrado da receita de ${r.nome}" width="644" height="800" loading="lazy">
         <button type="button" class="btn sec" data-acao="imprimir-card">Imprimir o card ilustrado</button>
       </div>` : ''}
