@@ -148,13 +148,18 @@ dialog .contato-btns{margin-top:0}
 .modulo{margin-top:28px}
 .modulo h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .modulo h2 small{font:600 13px "IBM Plex Mono",monospace;color:var(--soft);white-space:nowrap}
-.lista-aulas{display:grid;gap:8px}
-.lista-aulas a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;background:var(--gelo);border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:60px}
-.lista-aulas .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--spritz2)}
-.lista-aulas .ic svg{width:18px;height:18px}
-.lista-aulas .ok .ic{background:var(--menta);color:#fff}
-.lista-aulas .t{font-weight:700;line-height:1.3}
-.lista-aulas small{color:var(--soft);font-size:13px;font-weight:700;text-align:right;line-height:1.25;max-width:8.5em}
+  .lista-aulas{display:grid;gap:10px}
+  .lista-aulas a{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;background:var(--gelo);border:2px solid var(--line);border-radius:16px;padding:10px}
+  .lista-aulas .capa{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#3a1c07,#9a3412)}
+  .lista-aulas .capa img{width:100%;height:100%;object-fit:cover;display:block}
+  .lista-aulas .capa .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+  .lista-aulas .capa .play svg{width:34px;height:34px;padding:8px;border-radius:50%;background:rgba(0,0,0,.55)}
+  .lista-aulas .capa .dur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px}
+  .lista-aulas .capa .feita{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--menta);color:#fff;display:grid;place-items:center}
+  .lista-aulas .capa .feita svg{width:14px;height:14px}
+  .lista-aulas .t{font-weight:700;line-height:1.3;display:block}
+  .lista-aulas .mod{color:var(--soft);font-size:13px;font-weight:700;display:block;margin-top:4px}
+  @media (max-width:420px){.lista-aulas a{grid-template-columns:112px minmax(0,1fr);gap:12px}}
 .lista-aulas a[aria-current="page"]{border-color:var(--spritz)}
 .cert{margin-top:28px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;background:var(--gelo);border:2px dashed var(--line);border-radius:20px;padding:18px}
 .cert .selo{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-size:26px}
@@ -608,10 +613,14 @@ dialog .contato-btns{margin-top:0}
   };
   const IC_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   const IC_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+  const capaAula = a => {
+    const m = (a.video || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+    const img = m ? `<img src="https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg" alt="" loading="lazy">` : '';
+    return `<span class="capa" aria-hidden="true">${img}<span class="play">${IC_PLAY}</span>${a.duracao ? `<span class="dur">${a.duracao}</span>` : ''}${vistas.has(a.id) ? `<span class="feita">${IC_OK}</span>` : ''}</span>`;
+  };
   const linhaAula = (a, atual) => `<li><a href="#/aula/${a.id}" class="${vistas.has(a.id) ? 'ok' : ''}" ${a.id === atual ? 'aria-current="page"' : ''}>
-      <span class="ic">${vistas.has(a.id) ? IC_OK : IC_PLAY}</span>
-      <span class="t">${a.titulo}<span class="sr">${vistas.has(a.id) ? ' (concluída)' : ''}</span></span>
-      <small>${a.video ? a.duracao || '' : 'Liberado após a compra'}</small></a></li>`;
+      ${capaAula(a)}
+      <span><span class="t">${a.titulo}<span class="sr">${vistas.has(a.id) ? ' (concluída)' : ''}</span></span><span class="mod">${a.modulo || ''}${a.video ? '' : ' · Liberado após a compra'}</span></span></a></li>`;
 
   const certCard = () => {
     const falta = AULAS.length - nVistas(), card = $('#cert-card');
