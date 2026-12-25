@@ -1,0 +1,13 @@
+{
+  "name": "bar-em-casa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bar em Casa: página de vendas, área de membros e painel de visitas.",
+  "dependencies": {
+    "postgres": "^3.4.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

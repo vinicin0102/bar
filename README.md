@@ -16,3 +16,13 @@ Antes de publicar, preencha:
 - em `membros/index.html`: `CONTATO.whatsapp` (só números, com 55 e DDD) e `CONTATO.email`.
 
 O link da área de membros que vai no e-mail de acesso é `<seu-site>/membros/`.
+
+## Painel de visitas (`/painel/`)
+
+Mostra ao vivo em que parte da página cada pessoa está, até onde chegaram, onde saíram e quem foi para o pagamento.
+
+- `rastreio/secoes.js`: as partes da página, na ordem. Ajuste aqui se mudar as seções do `index.html`.
+- `rastreio/rastreio.js`: o que a página de vendas envia (sem dado pessoal). Para não contar as suas visitas, abra a página uma vez com `?equipe=1`.
+- `api/rastro.js` grava e `api/painel.js` lê. As tabelas `bar_visitas` e `bar_eventos` são criadas sozinhas e guardam 90 dias.
+
+Na Vercel, o projeto precisa de: um banco Postgres (Supabase) ligado em Storage, que cria `POSTGRES_URL`, e a variável `PAINEL_SENHA` com a senha do painel. Depois de configurar, faça um Redeploy.
