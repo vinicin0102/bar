@@ -59,6 +59,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .hero h1{font-size:clamp(38px,5.6vw,66px);margin-bottom:18px;color:#fff;text-shadow:0 3px 0 var(--spritz2)}
 .hero h1 em{font-style:normal;color:var(--lima);text-shadow:0 3px 0 var(--bitter)}
 .hero .sub{font-size:clamp(17px,1.9vw,20px);max-width:520px;margin-bottom:24px;color:#fff3ea}
+.oferta-topo{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-size:18px;font-weight:700}
+.oferta-topo b{font:600 34px/1 "IBM Plex Mono",monospace;letter-spacing:-.02em;color:var(--lima);text-shadow:0 2px 0 var(--bitter)}
+.calma{margin:12px 0 0;font-size:15px;font-weight:700}
 .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 0;font-size:15px;font-weight:700}
 .facts li{display:flex;align-items:center;gap:7px}
 .facts li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 2px var(--bitter)}
@@ -238,6 +241,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .price small{font-size:20px}
 .once{color:var(--soft);font-size:15px;margin:6px 0 18px}
 .plan .btn{display:block;width:100%}
+.pfoto{aspect-ratio:10/7;margin:-6px 0 16px;border-radius:16px;overflow:hidden;background:var(--tint)}
+.pfoto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.pfoto.cert{display:grid;place-items:center;padding:14px}
+.pfoto.cert img{height:auto;border-radius:4px;box-shadow:0 8px 20px rgba(43,15,31,.18)}
+.garante{margin:14px 0 0;font-size:15px;line-height:1.45;color:var(--soft);text-align:center}
+.garante b{color:var(--ink)}
 
 /* GARANTIA + FAQ */
 .guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;max-width:860px}
@@ -265,7 +274,8 @@ footer b{color:#fff}
 @media(max-width:980px){.caps,.bgrid,.bgrid.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){
   .hero .wrap,.why .wrap,.who .wrap,.prova .wrap{grid-template-columns:minmax(0,1fr)}
-  .hero .copy{display:contents}.hero h1{order:1}.hero .sub{order:2}.hero .vitrine{order:3;max-width:420px;margin:4px auto 8px}.hero .cta{order:4}
+  .hero .copy{display:contents}.hero h1{order:1}.hero .sub{order:2}.hero .cta{order:3}.hero .vitrine{order:4;max-width:420px;margin:4px auto 8px}
+  .hero{padding-top:26px}.hero .wrap{gap:14px}.hero h1,.hero .sub{margin-bottom:0}.hero .facts{display:none}.calma{text-align:center}
 }
 @media(max-width:600px){
   .pgrid{grid-template-columns:minmax(0,1fr)}
@@ -290,9 +300,11 @@ footer b{color:#fff}
   <div class="wrap">
     <div class="copy">
       <h1>Aprenda a fazer <em>150 drinks</em>, do básico ao alto padrão</h1>
-      <p class="sub">Cada receita traz os ingredientes, as medidas e o passo a passo de preparo. Da caipirinha aos clássicos de bar e drinks de alto padrão da mixologia, com versões sem álcool.</p>
+      <p class="sub">Receitas com ingredientes, medidas certas e passo a passo, da caipirinha aos clássicos de bar. Para ver no celular ou imprimir.</p>
       <div class="cta">
-        <a class="btn" href="#planos">Quero as 150 receitas<small>pagamento único · acesso na hora</small></a>
+        <p class="oferta-topo"><span>150 receitas por</span> <b>R$ 17,90</b></p>
+        <a class="btn" href="#planos">Quero as 150 receitas</a>
+        <p class="calma">Pagamento único · Garantia de 7 dias</p>
         <ul class="facts">
           <li>Medidas certas de cada ingrediente</li>
           <li>Do básico ao alto padrão</li>
@@ -469,25 +481,29 @@ footer b{color:#fff}
 <section class="plans band" id="planos">
   <div class="wrap">
     <h2>Escolha o seu plano</h2>
-    <p class="lead">Pagamento único. Você recebe o acesso no WhatsApp e no e-mail logo depois da compra.</p>
+    <p class="lead">Pagamento único, sem mensalidade. O acesso chega no seu WhatsApp e no seu e-mail logo depois da compra.</p>
     <div class="pgrid">
       <div class="plan">
         <span class="badge basico">Plano básico</span>
+        <div class="pfoto"><img src="img/mockup.webp" alt="Bar em Casa: as 150 receitas no papel, no tablet e no celular" width="928" height="1152" decoding="async"></div>
         <h3>Bar em Casa</h3>
-        <p class="what">Acesso ao material de receitas</p>
+        <p class="what">As 150 receitas para fazer em casa</p>
         <ul>
-          <li>150 receitas de drinks</li>
-          <li>Ingredientes e medidas</li>
+          <li>150 receitas de drinks, com versões sem álcool</li>
+          <li>Ingredientes e medidas em ml</li>
           <li>Passo a passo de preparo</li>
+          <li>Para ver no celular ou imprimir</li>
         </ul>
         <div class="price"><small>R$</small> 17,90</div>
         <p class="once">pagamento único</p>
-        <a class="btn" data-checkout="basico" href="#planos">Quero o Bar em Casa</a>
+        <a class="btn" data-checkout="basico" href="#planos">Quero as 150 receitas</a>
+        <p class="garante"><b>Garantia de 7 dias.</b> Não gostou, peça o dinheiro de volta.</p>
       </div>
       <div class="plan rec">
         <span class="badge">Recomendado</span>
+        <div class="pfoto cert"><img src="img/certificado.webp" alt="Certificado de conclusão da Formação Completa em Mixologia" width="1600" height="1131" decoding="async"></div>
         <h3>Formação Completa</h3>
-        <p class="what">Experiência completa com o especialista</p>
+        <p class="what">As receitas, o curso em vídeo e o certificado</p>
         <ul>
           <li>Tudo do Bar em Casa</li>
           <li class="extra">Curso com mais de 50 videoaulas</li>
@@ -501,6 +517,7 @@ footer b{color:#fff}
         <div class="price"><small>R$</small> 27,90</div>
         <p class="once">pagamento único</p>
         <a class="btn" data-checkout="completo" href="#planos">Quero a Formação Completa</a>
+        <p class="garante"><b>Garantia de 7 dias.</b> Não gostou, peça o dinheiro de volta.</p>
       </div>
     </div>
   </div>
