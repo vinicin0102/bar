@@ -634,28 +634,6 @@ footer b{color:#fff}
       passos: ['Bata de leve a hortelã com o limão e o xarope no copo.', 'Encha de gelo até a borda.', 'Complete com água com gás e mexa de baixo para cima.'] }
   ];
 
-  // ---------- Bancada do topo ----------
-  const TOPO = ['caipirinha', 'aperol', 'negroni', 'mojito'];
-  const tabs = document.getElementById('tabs'), bench = document.getElementById('bench');
-  tabs.innerHTML = TOPO.map((id, k) => { const r = R.find(x => x.id === id); return `<button type="button" role="tab" id="t-${id}" data-id="${id}" aria-selected="${k === 0}" aria-controls="bench">${r.nome}</button>`; }).join('');
-  const listaDoses = r => r.ing.map(i => `<li><i style="background:${i.cor || 'transparent'}"></i><span>${i.n}</span><span class="mono">${i.qtd}</span></li>`).join('');
-  const mostra = id => {
-    const r = R.find(x => x.id === id);
-    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.id === id));
-    bench.setAttribute('aria-labelledby', 't-' + id);
-    bench.innerHTML = `<img class="copo" src="img/drinks/${r.id}.webp" alt="${r.nome} pronto para servir" width="800" height="800">
-      <div class="tit"><h3 id="b-nome">${r.nome}</h3><p class="meta">${COPOS[r.copo].nome} · ${r.tempo} · ${r.nivel}</p></div>
-      <ul class="doses">${listaDoses(r)}</ul>
-      <ol class="passos">${r.passos.map(p => `<li>${p}</li>`).join('')}</ol>`;
-  };
-  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { mostra(b.dataset.id); trackCustom('TocouDrink', { drink: b.dataset.id }); } });
-  tabs.addEventListener('keydown', e => {
-    if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
-    const bs = [...tabs.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
-    const n = bs[(i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length]; n.focus(); mostra(n.dataset.id);
-  });
-  mostra(TOPO[0]);
-
   // ---------- Esteira infinita com as páginas do guia (img/cards/<id>.webp, 4:5) ----------
   const fila = (el, lista) => {
     el.innerHTML = lista.map(r => `<button type="button" class="arte" data-id="${r.id}"><img src="img/cards/${r.id}.webp" alt="Receita do guia: ${r.nome}, com ingredientes e passo a passo" width="644" height="800" loading="lazy" decoding="async"></button>`).join('');
