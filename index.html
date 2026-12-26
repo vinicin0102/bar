@@ -808,10 +808,10 @@ footer b{color:#fff}
     const tempo=tempos[Math.random()*tempos.length|0];
     txt.innerHTML='<b>'+nome+'</b> acabou de adquirir '+plano+'<div class="tv-tempo">'+tempo+'</div>';
     toast.classList.add('on');
-    setTimeout(()=>toast.classList.remove('on'),3800);
+    setTimeout(()=>toast.classList.remove('on'),2200);
     idx++;
   }
-  setTimeout(()=>{mostraToast();setInterval(mostraToast,5000);},3000);
+  setTimeout(()=>{mostraToast();setInterval(mostraToast,3000);},3000);
 }
 </script>
 <script src="img/biografia-vinicius.js" defer></script>
