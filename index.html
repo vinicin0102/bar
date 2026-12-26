@@ -91,19 +91,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 
 
 
-/* BIOGRAFIA DO EXPERT (segunda dobra) */
-.bio{background:#0a1a33;color:#fbefe6}
-.bio figure{margin:0}
-.bio img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 24px 50px rgba(0,0,0,.35);background:#0a1a33}
-.bio-text{display:none}
-@media(max-width:700px){
-  .bio-text{display:block;margin-top:18px}
-  .bio-text h2{color:#fff;font-size:30px}
-  .bio-text .cargo{color:#ff8a3d;font-weight:800;margin-bottom:8px}
-  .bio-text p{color:#d9e2ef}
-  .bio-text li{padding:6px 0 6px 26px;position:relative;color:#fbefe6}
-  .bio-text li::before{content:"✓";position:absolute;left:0;color:#d4ec4f;font-weight:800}
-}
+/* DEPOIMENTOS (segunda dobra) */
+.depo{background:var(--tint);overflow:hidden}
+.depo h2{text-align:center}
+.depo .lead{text-align:center;margin:0 auto 28px}
+.depo-esteiras{display:grid;gap:18px}
+.depo-esteira{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.depo-trilho{display:flex;width:max-content;animation:corre 50s linear infinite}
+.depo-esteira.volta .depo-trilho{animation-direction:reverse;animation-duration:60s}
+.depo-card{flex:none;width:300px;margin-right:18px;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(43,15,31,.15)}
+.depo-card img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:var(--gelo)}
+@media(max-width:640px){.depo-card{width:240px;margin-right:14px}}
+@media(prefers-reduced-motion:reduce){.depo-esteira{overflow-x:auto}}
 
 
 /* COMO FUNCIONA (terceira dobra): os passos mudam a tela do celular, que é a área de membros de verdade */
@@ -352,22 +351,14 @@ footer b{color:#fff}
   </div>
 </header>
 
-<section class="bio band" aria-label="Conheça seu professor, Vinicius Gonzales">
+<section class="depo band" aria-labelledby="depo-t">
   <div class="wrap">
-    <figure>
-      <img id="bio-img" alt="Conheça seu professor: Vinicius Gonzales, mixólogo e bartender há mais de 20 anos, criador do Bar em Casa, atrás do balcão de um bar preparando um drink" width="1440" height="810" loading="lazy" decoding="async">
-    </figure>
-    <div class="bio-text">
-      <h2>Vinicius Gonzales</h2>
-      <p class="cargo">Mixólogo e bartender há mais de 20 anos</p>
-      <p>Formado em mixologia, Vinicius transformou mais de duas décadas de experiência atrás do balcão em um método simples e prático para você preparar drinks profissionais em casa, mesmo começando do absoluto zero.</p>
-      <ul>
-        <li>Criador do Bar em Casa</li>
-        <li>150 receitas de drinks passo a passo</li>
-        <li>Mais de 50 videoaulas de mixologia</li>
-        <li>Certificado de conclusão</li>
-      </ul>
-    </div>
+    <h2 id="depo-t">O que nossos alunos dizem</h2>
+    <p class="lead">Mais de 11 mil pessoas já transformaram seus drinks em casa.</p>
+  </div>
+  <div class="depo-esteiras">
+    <div class="depo-esteira" aria-label="Depoimentos, primeira fileira"><div class="depo-trilho" id="depo-fila1"></div></div>
+    <div class="depo-esteira volta" aria-label="Depoimentos, segunda fileira"><div class="depo-trilho" id="depo-fila2"></div></div>
   </div>
 </section>
 
@@ -776,6 +767,23 @@ footer b{color:#fff}
 
   document.querySelector('.mais10').addEventListener('click', () => trackCustom('CliqueCTA', { posicao: 'topo-plano-completo' }));
 
+  // ---------- Esteira de depoimentos ----------
+  const DEPOS = [
+    { id: 'dep-1', nome: 'Sérgio Martins' },
+    { id: 'dep-2', nome: 'Marcelo Duarte' },
+    { id: 'dep-3', nome: 'Renata Alves' },
+    { id: 'dep-4', nome: 'Claudia Ribeiro' },
+    { id: 'dep-5', nome: 'Márcia Oliveira' },
+    { id: 'dep-6', nome: 'José Carlos' },
+    { id: 'dep-7', nome: 'Beatriz Lima' }
+  ];
+  const depoFila = (el, lista) => {
+    el.innerHTML = lista.map(d => `<div class="depo-card"><img src="img/depoimentos/${d.id}.jpg" alt="Depoimento de ${d.nome}, aluno do Bar em Casa" width="540" height="960" loading="lazy" decoding="async"></div>`).join('');
+    [...el.children].forEach(c => { const cl = c.cloneNode(true); cl.querySelector('img').alt = ''; el.appendChild(cl); });
+  };
+  depoFila(document.getElementById('depo-fila1'), DEPOS.slice(0, 4));
+  depoFila(document.getElementById('depo-fila2'), DEPOS.slice(4).concat(DEPOS.slice(0, 1)));
+
   // Visitante chegou nos planos (uma vez) e barra fixa no rodapé
   const planos = document.getElementById('planos'), hero = document.querySelector('.hero'), sticky = document.getElementById('sticky');
   if ('IntersectionObserver' in window) {
@@ -814,7 +822,6 @@ footer b{color:#fff}
   setTimeout(()=>{mostraToast();setInterval(mostraToast,5000);},4000);
 }
 </script>
-<script src="img/biografia-vinicius.js" defer></script>
 <script type="module" src="/rastreio/rastreio.js"></script>
 </body>
 </html>
