@@ -61,6 +61,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .hero .sub{font-size:clamp(17px,1.9vw,20px);max-width:520px;margin-bottom:24px;color:#fff3ea}
 .oferta-topo{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-size:18px;font-weight:700}
 .oferta-topo b{font:600 34px/1 "IBM Plex Mono",monospace;letter-spacing:-.02em;color:var(--lima);text-shadow:0 2px 0 var(--bitter)}
+.mais10{display:block;max-width:520px;margin:14px 0 0;padding:12px 16px;border:2px dashed var(--lima);border-radius:16px;background:rgba(43,15,31,.72);color:#fff;text-decoration:none;font-size:15.5px;line-height:1.4}
+.mais10:hover{background:rgba(43,15,31,.85)}
+.mais10 b{display:block;font-size:18px;line-height:1.25;margin-bottom:4px;color:var(--lima)}
+.mais10 u{display:block;margin-top:6px;font-weight:700;text-underline-offset:3px}
+#plano-completo{scroll-margin-top:24px}
 .calma{margin:12px 0 0;font-size:15px;font-weight:700}
 .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 0;font-size:15px;font-weight:700}
 .facts li{display:flex;align-items:center;gap:7px}
@@ -304,11 +309,11 @@ footer b{color:#fff}
       <div class="cta">
         <p class="oferta-topo"><span>150 receitas por</span> <b>R$ 17,90</b></p>
         <a class="btn" href="#planos">Quero as 150 receitas</a>
+        <a class="mais10" href="#plano-completo"><b>Por apenas mais R$&nbsp;10, leve o plano completo</b>As 150 receitas + curso com mais de 50 videoaulas, certificado e 4 bônus, por R$&nbsp;27,90.<u>Ver o plano completo</u></a>
         <p class="calma">Pagamento único · Garantia de 7 dias</p>
         <ul class="facts">
           <li>Medidas certas de cada ingrediente</li>
           <li>Do básico ao alto padrão</li>
-          <li>Curso em vídeo no plano completo</li>
         </ul>
       </div>
     </div>
@@ -499,7 +504,7 @@ footer b{color:#fff}
         <a class="btn" data-checkout="basico" href="#planos">Quero as 150 receitas</a>
         <p class="garante"><b>Garantia de 7 dias.</b> Não gostou, peça o dinheiro de volta.</p>
       </div>
-      <div class="plan rec">
+      <div class="plan rec" id="plano-completo">
         <span class="badge">Recomendado</span>
         <div class="pfoto cert"><img src="img/certificado.webp" alt="Certificado de conclusão da Formação Completa em Mixologia" width="1600" height="1131" decoding="async"></div>
         <h3>Formação Completa</h3>
@@ -748,6 +753,8 @@ footer b{color:#fff}
   document.querySelectorAll('a[href="#planos"]:not([data-checkout])').forEach((a, i) => {
     a.addEventListener('click', () => trackCustom('CliqueCTA', { posicao: a.closest('.sticky') ? 'barra-fixa' : 'botao-' + (i + 1) }));
   });
+
+  document.querySelector('.mais10').addEventListener('click', () => trackCustom('CliqueCTA', { posicao: 'topo-plano-completo' }));
 
   // Visitante chegou nos planos (uma vez) e barra fixa no rodapé
   const planos = document.getElementById('planos'), hero = document.querySelector('.hero'), sticky = document.getElementById('sticky');
