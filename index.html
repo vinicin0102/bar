@@ -293,23 +293,12 @@ footer b{color:#fff}
   .sticky span{display:none}.sticky .btn{width:100%}
 }
 @media(max-width:400px){.caps,.bgrid,.bgrid.tres{grid-template-columns:minmax(0,1fr)}}
-/* PROVA SOCIAL (barra de estrelas) */
-.prova-social{display:flex;align-items:center;gap:10px;max-width:520px;margin:18px 0 0;padding:10px 18px;border-radius:999px;background:rgba(255,247,240,.92);backdrop-filter:blur(6px);font-size:15px;font-weight:600;color:#2b0f1f}
-.prova-social .estrelas{display:flex;gap:2px;flex-shrink:0}
-.prova-social .estrelas svg{width:20px;height:20px}
-.prova-social span b{color:#1f7a5a}
-@media(max-width:860px){.prova-social{margin-left:auto;margin-right:auto}}
+/* GARANTIAS DA OFERTA (primeira dobra) */
+.selos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;max-width:520px;margin:14px 0 0;padding:11px 16px;border-radius:18px;background:#fff7f0;color:#2b0f1f;font-size:15px;font-weight:700}
+.selos li::before{content:"✓";color:#1f7a5a;font-weight:800;margin-right:6px}
+@media(max-width:860px){.selos{margin-inline:auto}}
 
-/* TOAST DE VENDAS */
-.toast-venda{position:fixed;bottom:80px;left:20px;display:flex;align-items:center;gap:10px;background:var(--gelo);color:var(--ink);border-radius:16px;padding:12px 18px;box-shadow:0 10px 30px rgba(43,15,31,.25);font-size:14.5px;z-index:6;transform:translateX(-120%);opacity:0;transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .4s;max-width:340px;border:1px solid var(--line)}
-.toast-venda.on{transform:translateX(0);opacity:1}
-.toast-venda .tv-estrelas{display:flex;gap:1px;flex-shrink:0}
-.toast-venda .tv-estrelas svg{width:14px;height:14px}
-.toast-venda .tv-txt b{color:var(--spritz)}
-.toast-venda .tv-txt{line-height:1.35}
-.toast-venda .tv-tempo{font-size:12px;color:var(--soft)}
-@media(max-width:600px){.toast-venda{left:12px;right:12px;bottom:76px;max-width:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.toast-venda{transition:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -325,11 +314,12 @@ footer b{color:#fff}
         <p class="oferta-topo"><span>150 receitas por</span> <b>R$ 17,90</b></p>
         <a class="btn" href="#planos">Quero as 150 receitas</a>
         <a class="mais10" href="#plano-completo"><b>Por apenas mais R$&nbsp;10, leve o plano completo</b>As 150 receitas + curso com mais de 50 videoaulas, certificado e 4 bônus, por R$&nbsp;27,90.<u>Ver o plano completo</u></a>
-        <p class="calma">Pagamento único · Garantia de 7 dias</p>
-        <div class="prova-social">
-          <span class="estrelas"><svg viewBox="0 0 20 20"><polygon points="10,1 12.9,7 19.5,7.6 14.5,12 16,18.5 10,15 4,18.5 5.5,12 0.5,7.6 7.1,7" fill="#f5a623"/></svg><svg viewBox="0 0 20 20"><polygon points="10,1 12.9,7 19.5,7.6 14.5,12 16,18.5 10,15 4,18.5 5.5,12 0.5,7.6 7.1,7" fill="#f5a623"/></svg><svg viewBox="0 0 20 20"><polygon points="10,1 12.9,7 19.5,7.6 14.5,12 16,18.5 10,15 4,18.5 5.5,12 0.5,7.6 7.1,7" fill="#f5a623"/></svg><svg viewBox="0 0 20 20"><polygon points="10,1 12.9,7 19.5,7.6 14.5,12 16,18.5 10,15 4,18.5 5.5,12 0.5,7.6 7.1,7" fill="#f5a623"/></svg><svg viewBox="0 0 20 20"><polygon points="10,1 12.9,7 19.5,7.6 14.5,12 16,18.5 10,15 4,18.5 5.5,12 0.5,7.6 7.1,7" fill="#f5a623"/></svg></span>
-          <span><b>+11.456</b> pessoas já garantiram o guia.</span>
-        </div>
+        <p class="calma">Pagamento único, sem mensalidade</p>
+        <ul class="selos">
+          <li>7 dias de garantia</li>
+          <li>Pague com Pix</li>
+          <li>Acesso imediato</li>
+        </ul>
         <ul class="facts">
           <li>Medidas certas de cada ingrediente</li>
           <li>Do básico ao alto padrão</li>
@@ -354,7 +344,6 @@ footer b{color:#fff}
 <section class="depo band" aria-labelledby="depo-t">
   <div class="wrap">
     <h2 id="depo-t">O que nossos alunos dizem</h2>
-    <p class="lead">Mais de 11 mil pessoas já transformaram seus drinks em casa.</p>
   </div>
   <div class="depo-esteiras">
     <div class="depo-esteira" aria-label="Depoimentos, primeira fileira"><div class="depo-trilho" id="depo-fila1"></div></div>
@@ -762,30 +751,6 @@ footer b{color:#fff}
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-}
-</script>
-<div class="toast-venda" id="toast-venda" aria-live="polite" role="status">
-  <span class="tv-estrelas"><svg viewBox="0 0 20 20"><polygon points="10,1 12.9,7 19.5,7.6 14.5,12 16,18.5 10,15 4,18.5 5.5,12 0.5,7.6 7.1,7" fill="#f5a623"/></svg><svg viewBox="0 0 20 20"><polygon points="10,1 12.9,7 19.5,7.6 14.5,12 16,18.5 10,15 4,18.5 5.5,12 0.5,7.6 7.1,7" fill="#f5a623"/></svg><svg viewBox="0 0 20 20"><polygon points="10,1 12.9,7 19.5,7.6 14.5,12 16,18.5 10,15 4,18.5 5.5,12 0.5,7.6 7.1,7" fill="#f5a623"/></svg><svg viewBox="0 0 20 20"><polygon points="10,1 12.9,7 19.5,7.6 14.5,12 16,18.5 10,15 4,18.5 5.5,12 0.5,7.6 7.1,7" fill="#f5a623"/></svg><svg viewBox="0 0 20 20"><polygon points="10,1 12.9,7 19.5,7.6 14.5,12 16,18.5 10,15 4,18.5 5.5,12 0.5,7.6 7.1,7" fill="#f5a623"/></svg></span>
-  <div class="tv-txt" id="toast-txt"></div>
-</div>
-<script>
-{
-  const nomes=['João','Sabrina','Carlos','Ana','Pedro','Mariana','Lucas','Fernanda','Rafael','Juliana','Bruno','Camila','Diego','Patricia','Gustavo','Larissa','Thiago','Beatriz','Marcos','Isabela','Felipe','Amanda','Leonardo','Vanessa','André','Renata','Matheus','Carolina','Eduardo','Letícia','Gabriel','Daniela','Rodrigo','Aline','Ricardo','Priscila','Henrique','Tatiana','Vinícius','Natália','Caio','Bruna','Marcelo','Jéssica','Alexandre','Michele','Leandro','Raquel','Fábio','Helena','Renan','Clara','Hugo','Luana','Tiago','Sandra','Murilo','Débora','Daniel','Monique','Arthur','Simone','Otávio','Viviane','Igor','Elaine','Samuel','Carla','Wesley','Bianca','Paulo','Lívia','Rogério','Érica','Guilherme','Marina'];
-  const planos=['o Plano Completo','o Plano Básico'];
-  const tempos=['agora mesmo','há 1 minuto','há 2 minutos','há 3 minutos','há 5 minutos'];
-  const toast=document.getElementById('toast-venda'),txt=document.getElementById('toast-txt');
-  let idx=0,shuffled=[...nomes];
-  for(let i=shuffled.length-1;i>0;i--){const j=Math.random()*i+1|0;[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
-  function mostraToast(){
-    const nome=shuffled[idx%shuffled.length];
-    const plano=planos[idx%2];
-    const tempo=tempos[Math.random()*tempos.length|0];
-    txt.innerHTML='<b>'+nome+'</b> acabou de adquirir '+plano+'<div class="tv-tempo">'+tempo+'</div>';
-    toast.classList.add('on');
-    setTimeout(()=>toast.classList.remove('on'),2500);
-    idx++;
-  }
-  setTimeout(()=>{mostraToast();setInterval(mostraToast,5000);},4000);
 }
 </script>
 <script type="module" src="/rastreio/rastreio.js"></script>
